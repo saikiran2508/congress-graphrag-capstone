@@ -64,7 +64,7 @@ GraphRAG's entity linker misses rephrased questions, for example "Minnesota's se
 │   └── compare.py              compares two evaluation runs (Demo 2 vs Stand-up 3)
 ├── ingestion/              Congress.gov -> DynamoDB ingestion: Senate bills and current members
 │   ├── bills_senate.py             Senate bills, resolutions -> Bills table (feeds the graph)
-│   ├── current_reps_ingestion.py   current members -> members table (CLI)
+│   ├── current_reps_ingestion.py   current members -> reps table (CLI)
 │   └── current_reps_lambda/        the same members ingestion as an AWS Lambda handler
 ├── backend/sponsor_bills/  sponsor-bills API, Flask + Serverless Framework   (Aditi)
 ├── frontend/               Congress map: co-sponsorship graph view and AI chat (Aditi)
@@ -172,7 +172,7 @@ for t in s sres sjres sconres; do
   python ingestion/bills_senate.py --congress 119 --table Bills --bill-type $t --total 0 --full
 done
 python ingestion/bills_senate.py --congress 119 --table Bills --bill-type s   # later runs: incremental
-python ingestion/current_reps_ingestion.py --congress 119 --table <members-table> --total 0   # --dry-run to preview
+python ingestion/current_reps_ingestion.py --congress 119 --table reps --total 0   # --dry-run to preview
 ```
 
 **Build the graph.** Run these from `src/`. `load_bills.py` and `load_analysis.py` do a dry run unless you pass `--write`. `load_senate_graph.py` writes straight away and wipes the graph first unless you pass `--keep`.
