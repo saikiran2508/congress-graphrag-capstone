@@ -32,7 +32,7 @@ JupyterLab blocks uploading dot-files, so write `.env` from a notebook cell with
 |---|---|
 | `neptune_client.py` | Aditi's Neptune connection: `run(query, params)` and `run_retry(...)`. Every other script goes through it. |
 | `load_senate_graph.py` | Aditi's loader for Senator nodes and `CO_SPONSORS_WITH` links from DynamoDB. |
-| `build_graph_v2.py`, `topic_communities.py` | The Demo 1 analysis code: blocs, centrality, backbone, issue coalitions, focus groups. It is imported here without changes. |
+| `build_graph_v2.py`, `topic_communities.py` | The Demo 1 analysis functions: blocs, centrality, backbone, issue coalitions, focus groups. `load_analysis.py` imports them and writes the results to Neptune. |
 
 ### 1. Building the graph
 | File | What it does | Run |

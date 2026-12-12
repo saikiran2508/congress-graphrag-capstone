@@ -102,7 +102,6 @@ In this project, iCitizen's ingestion pipeline had already loaded these records 
 | `ground_truth.json` | Answer key computed from the graph by separate queries (`build_ground_truth.py`) |
 | `results.jsonl` | Demo 2 model answers: baseline, baseline_open, graphrag, mcp_agent (33 each) |
 | `results_su3.jsonl` | Stand-up 3 model answers: graphrag, mcp_agent, hybrid |
-| `results_gemini-3.6-flash_partial.jsonl` | Partial trial run with a second model (not used in the tables) |
 | `gemini_pro_app_answers.txt` | The Gemini 3.1 Pro app's answers to the 33 questions (frontier-model comparison) |
 
 ---
@@ -190,8 +189,6 @@ python score.py --final scores_reviewed.csv                       # step 2: tabl
 ```
 `run_experiment.py` saves each answer as it arrives and resumes where it stopped. On the free Gemini tier, add `--pause 10` if you get 429 or 503 errors.
 
-**Older Neo4j version (Semester 1 / Demo 1).** `build_graph_v2.py` and `topic_communities.py` can also load the same analysis into Neo4j from a `bills_cache.json` export: `--dry-run` computes only, and `NEO4J_URI` and `NEO4J_PASSWORD` go in `.env`. The Neptune loaders import their analysis functions without changes.
-
 ---
 
 ## Aditi's components
@@ -215,7 +212,7 @@ The code is documented with Python docstrings (Google style). Every module, clas
 To regenerate it, run this from the repository root:
 ```bash
 pip install pdoc
-pdoc --docformat google -o doc src/*.py backend/sponsor_bills/sponsor_bills.py
+pdoc --docformat google -o "$PWD/doc" src/*.py backend/sponsor_bills/sponsor_bills.py   # absolute path: mcp_server.py changes directory on import
 ```
 
 ## Notes

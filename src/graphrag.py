@@ -7,7 +7,7 @@ only from those facts with citations. See the comment block below for the full d
 Usage:
     python graphrag.py "Who does Klobuchar work with on agriculture?"
     python graphrag.py --no-llm --show-facts "..."   # retrieval only, no API key needed
-    python graphrag.py --serve --port 5055            # small HTTP /ask endpoint
+    (the website's HTTP endpoint is api.py)
 """
 ## @package graphrag.graphrag
 #  GraphRAG over the iCitizen Senate co-sponsorship graph (Amazon Neptune).
@@ -49,7 +49,6 @@ Usage:
 #    python graphrag.py "Who does Klobuchar work with on agriculture?"
 #    python graphrag.py --no-llm "..."                   # retrieval only, no key needed
 #    python graphrag.py --show-facts "..."               # print retrieved facts too
-#    python graphrag.py --serve --port 5055              # REST API: POST /ask {"question": ...}
 #
 #  Every question/answer is appended to graphrag_log.jsonl (for the Demo 2 evaluation).
 
@@ -924,53 +923,17 @@ def print_result(r: dict, show_facts: bool) -> None:
         print(f"\nAnswer ({r['model']}, {r['timing_s']['generate']}s):\n{r['answer']}\n")
 
 
-def serve(rag: GraphRAG, port: int) -> None:
-    """Run a small Flask server with a POST /ask endpoint (development use).
-
-    Args:
-        rag: GraphRAG instance that answers the questions.
-        port: Port to listen on.
-    """
-    from flask import Flask, request, jsonify
-    app = Flask(__name__)
-
-    @app.after_request
-    def cors(resp):
-        """Add permissive CORS headers so a browser page can call the endpoint."""
-        resp.headers["Access-Control-Allow-Origin"] = "*"
-        resp.headers["Access-Control-Allow-Headers"] = "Content-Type"
-        return resp
-
-    @app.route("/ask", methods=["POST", "OPTIONS"])
-    def ask():
-        """Handle POST /ask with JSON ``{"question": "..."}`` and return the answer and facts."""
-        if request.method == "OPTIONS":
-            return "", 204
-        q = (request.get_json(silent=True) or {}).get("question", "").strip()
-        if not q:
-            return jsonify({"error": "question is required"}), 400
-        r = rag.ask(q)
-        return jsonify({k: r[k] for k in ("question", "answer", "facts", "entities", "cypher", "timing_s")})
-
-    print(f"GraphRAG API on http://localhost:{port}/ask")
-    app.run(port=port)
-
-
 def main() -> None:
-    """Command-line entry point: answer a question, or start the server with --serve."""
+    """Command-line entry point: answer one question, or start an interactive prompt."""
     ap = argparse.ArgumentParser(description="GraphRAG over the Senate co-sponsorship graph (Neptune).")
     ap.add_argument("question", nargs="*")
     ap.add_argument("--no-llm", action="store_true", help="Retrieval only (no API key needed).")
     ap.add_argument("--show-facts", action="store_true")
-    ap.add_argument("--serve", action="store_true")
-    ap.add_argument("--port", type=int, default=5055)
     args = ap.parse_args()
 
     rag = GraphRAG(use_llm=not args.no_llm)
     try:
-        if args.serve:
-            serve(rag, args.port)
-        elif args.question:
+        if args.question:
             print_result(rag.ask(" ".join(args.question)), args.show_facts)
         else:
             print("GraphRAG ready. Ask about senators, policy areas, bills (e.g. 'S. 1234'). Ctrl+C to quit.")

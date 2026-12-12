@@ -17,7 +17,6 @@ mcp_server.py), so questions that GraphRAG answers stay fast and cost one model 
 Usage (aws-neptune-congress-graph notebook, next to graphrag.py, mcp_agent.py,
 mcp_server.py, neptune_client.py and .env):
     %run hybrid.py "Who is Maine's senior senator closest to?"
-    %run hybrid.py --serve --port 5055      # website API: POST /ask {"question": ...}
 
 Every question/answer is appended to hybrid_log.jsonl.
 """
@@ -167,50 +166,14 @@ class Hybrid:
             print(msg, flush=True)
 
 
-def serve(h: Hybrid, port: int) -> None:
-    """Run a small Flask server with a POST /ask endpoint (development use).
-
-    Args:
-        h: Hybrid instance that answers the questions.
-        port: Port to listen on.
-    """
-    from flask import Flask, request, jsonify
-    app = Flask(__name__)
-
-    @app.after_request
-    def cors(resp):
-        """Add permissive CORS headers so a browser page can call the endpoint."""
-        resp.headers["Access-Control-Allow-Origin"] = "*"
-        resp.headers["Access-Control-Allow-Headers"] = "Content-Type"
-        return resp
-
-    @app.route("/ask", methods=["POST", "OPTIONS"])
-    def ask():
-        """Handle POST /ask with JSON ``{"question": "..."}`` and return the routed answer."""
-        if request.method == "OPTIONS":
-            return "", 204
-        q = (request.get_json(silent=True) or {}).get("question", "").strip()
-        if not q:
-            return jsonify({"error": "question is required"}), 400
-        r = h.ask(q)
-        return jsonify({k: r[k] for k in ("question", "answer", "route", "facts", "entities", "seconds")})
-
-    print(f"Hybrid API on http://localhost:{port}/ask")
-    app.run(port=port, threaded=False)   # one question at a time: the graph client and MCP session are shared
-
-
 def main():
-    """Command-line entry point: answer a question, or start the server with --serve."""
+    """Command-line entry point: answer one question, or start an interactive prompt."""
     ap = argparse.ArgumentParser(description="GraphRAG when the question links, the MCP agent when it doesn't.")
     ap.add_argument("question", nargs="*")
-    ap.add_argument("--serve", action="store_true")
-    ap.add_argument("--port", type=int, default=5055)
     args = ap.parse_args()
     h = Hybrid()
     try:
-        if args.serve:
-            serve(h, args.port)
-        elif args.question:
+        if args.question:
             r = h.ask(" ".join(args.question))
             print(f"\nAnswer ({r['route']}; {r['llm_calls']} model calls, {r['seconds']}s):\n{r['answer']}\n")
         else:

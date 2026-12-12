@@ -3,7 +3,7 @@
 Adds two views to the party-line blocs: issue coalitions (Louvain on each policy area's own
 co-sponsorship graph) and legislative focus groups (senators clustered by which policy areas
 they legislate on). Functions are reused by ``load_analysis.py`` for Neptune. See the
-comment block below for the graph additions and usage.
+comment block below for the graph additions.
 """
 ## @package senator_graph.topic_communities
 #  Topic-based communities on top of the Semester 2 graph.
@@ -19,22 +19,15 @@ comment block below for the graph additions and usage.
 #     (share of their bills per policy area, relative to the Senate average) and
 #     group senators with similar issue profiles, regardless of who they work with.
 #
-#  Neo4j additions (run after build_graph_v2.py; safe to re-run):
+#  Graph additions (written to Neptune by load_analysis.py):
 #    (:IssueCoalition {coalitionId, policyArea, size, parties, crossParty, members})
 #    (:Senator)-[:IN_COALITION]->(:IssueCoalition)-[:ABOUT]->(:PolicyArea)
 #    (:FocusGroup {focusId, name, topAreas, size, parties})
 #    (:Senator)-[:IN_FOCUS_GROUP]->(:FocusGroup)
 #    PolicyArea gets: bills, coalitions, crossPartyCoalitions, crossPartyShare
 #    Senator gets: topAreas (top 3 policy areas by relative emphasis)
-#
-#  Usage:
-#    python topic_communities.py --input bills_cache.json --dry-run
-#    python topic_communities.py --input bills_cache.json
 
-import os
-import json
 import math
-import argparse
 from collections import Counter, defaultdict
 from itertools import combinations
 
@@ -197,123 +190,3 @@ def focus_groups(bills: list, meta: dict) -> tuple:
                        "parties": dict(Counter(meta[sen[j]]["party"] for j in idx)),
                        "members": sorted(sen[j] for j in idx)})
     return groups, senator_top, nxc.modularity(G, comms, weight="weight")
-
-
-# ---------------------------------------------------------------------------
-# Neo4j
-# ---------------------------------------------------------------------------
-
-def load(coalitions, area_stats, groups, senator_top) -> None:
-    """Write issue coalitions and focus groups to Neo4j (replacing earlier ones).
-
-    Args:
-        coalitions: Output of ``issue_coalitions``.
-        area_stats: Per-area statistics from ``issue_coalitions``.
-        groups: Focus groups from ``focus_groups``.
-        senator_top: Each senator's top policy areas.
-    """
-    from dotenv import load_dotenv
-    from neo4j import GraphDatabase
-    load_dotenv()
-    uri, pwd = os.getenv("NEO4J_URI"), os.getenv("NEO4J_PASSWORD")
-    user = os.getenv("NEO4J_USERNAME") or os.getenv("NEO4J_USER") or "neo4j"
-    if not uri or not pwd:
-        raise SystemExit("Set NEO4J_URI and NEO4J_PASSWORD in .env")
-    driver = GraphDatabase.driver(uri, auth=(user, pwd))
-    with driver.session(database=os.getenv("NEO4J_DATABASE")) as s:
-        s.run("MATCH (n) WHERE n:IssueCoalition OR n:FocusGroup DETACH DELETE n").consume()
-        for q in ["CREATE CONSTRAINT coalition_id IF NOT EXISTS FOR (n:IssueCoalition) REQUIRE n.coalitionId IS UNIQUE",
-                  "CREATE CONSTRAINT focus_id IF NOT EXISTS FOR (n:FocusGroup) REQUIRE n.focusId IS UNIQUE"]:
-            s.run(q).consume()
-
-        s.run("""UNWIND $rows AS r
-                 MATCH (p:PolicyArea {name: r.area})
-                 SET p.bills = r.bills, p.coalitions = r.coalitions,
-                     p.crossPartyCoalitions = r.crossPartyCoalitions,
-                     p.crossPartyShare = r.crossPartyShare""",
-              rows=[{"area": a, **v} for a, v in area_stats.items()]).consume()
-
-        s.run("""UNWIND $rows AS r
-                 CREATE (c:IssueCoalition {coalitionId: r.coalitionId, policyArea: r.policyArea,
-                         size: r.size, parties: r.parties, crossParty: r.crossParty,
-                         leaders: r.leaders})
-                 WITH c, r
-                 MATCH (p:PolicyArea {name: r.policyArea})
-                 MERGE (c)-[:ABOUT]->(p)
-                 WITH c, r
-                 UNWIND r.members AS m
-                 MATCH (s:Senator {bioguideId: m})
-                 MERGE (s)-[:IN_COALITION]->(c)""",
-              rows=[{**c, "parties": json.dumps(c["parties"])} for c in coalitions]).consume()
-
-        s.run("""UNWIND $rows AS r
-                 CREATE (f:FocusGroup {focusId: r.focusId, name: r.name, topAreas: r.topAreas,
-                         size: r.size, parties: r.parties})
-                 WITH f, r
-                 UNWIND r.members AS m
-                 MATCH (s:Senator {bioguideId: m})
-                 MERGE (s)-[:IN_FOCUS_GROUP]->(f)""",
-              rows=[{**g, "parties": json.dumps(g["parties"])} for g in groups]).consume()
-
-        s.run("""UNWIND $rows AS r
-                 MATCH (s:Senator {bioguideId: r.id}) SET s.topAreas = r.top""",
-              rows=[{"id": g, "top": t} for g, t in senator_top.items()]).consume()
-
-        for r in s.run("MATCH (n) WHERE n:IssueCoalition OR n:FocusGroup "
-                       "RETURN labels(n)[0] AS l, count(*) AS c"):
-            print(f"  {r['l']}: {r['c']}")
-        for r in s.run("MATCH ()-[r:IN_COALITION|IN_FOCUS_GROUP|ABOUT]->() "
-                       "RETURN type(r) AS t, count(*) AS c"):
-            print(f"  {r['t']}: {r['c']}")
-    driver.close()
-
-
-# ---------------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------------
-
-def main() -> None:
-    """Command-line entry point: compute coalitions and focus groups, optionally load into Neo4j."""
-    ap = argparse.ArgumentParser(description="Topic-based communities for the Senate graph.")
-    ap.add_argument("--input", default="bills_cache.json")
-    ap.add_argument("--congress", type=int, default=119)
-    ap.add_argument("--out", default="topic_results.json")
-    ap.add_argument("--dry-run", action="store_true")
-    args = ap.parse_args()
-
-    with open(args.input, encoding="utf-8") as f:
-        bills = [b for b in json.load(f) if int(b.get("Congress") or 0) == args.congress]
-    meta = {}
-    for b in bills:
-        for g, p in participants(b).items():
-            meta.setdefault(g, p)
-
-    coalitions, area_stats = issue_coalitions(bills, meta)
-    groups, senator_top, q_focus = focus_groups(bills, meta)
-
-    print(f"A. ISSUE COALITIONS: {len(coalitions)} coalitions across {len(area_stats)} policy areas")
-    print(f"   {'Policy area':40s} {'bills':>5} {'coal.':>5} {'cross':>5} {'x-party ties':>12}")
-    for a, v in sorted(area_stats.items(), key=lambda x: -x[1]["crossPartyShare"]):
-        print(f"   {a[:40]:40s} {v['bills']:5d} {v['coalitions']:5d} "
-              f"{v['crossPartyCoalitions']:5d} {100 * v['crossPartyShare']:11.1f}%")
-    print(f"\nB. FOCUS GROUPS: {len(groups)} groups (modularity {q_focus:.3f})")
-    for g in groups:
-        names = [meta[m]["name"] for m in g["members"]][:5]
-        print(f"   [{g['focusId']}] {g['name'][:70]:70s} size={g['size']:2d} {g['parties']}")
-        print(f"       e.g. {', '.join(names)}")
-
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump({"area_stats": area_stats, "focus_modularity": q_focus,
-                   "focus_groups": [{**g, "members": [meta[m]["name"] for m in g["members"]]} for g in groups],
-                   "coalitions": [{**c, "members": [meta[m]["name"] for m in c["members"]]} for c in coalitions]},
-                  f, indent=2)
-    print(f"\nSaved {args.out}")
-
-    if not args.dry_run:
-        print("\nLoading into Neo4j...")
-        load(coalitions, area_stats, groups, senator_top)
-        print("Done.")
-
-
-if __name__ == "__main__":
-    main()

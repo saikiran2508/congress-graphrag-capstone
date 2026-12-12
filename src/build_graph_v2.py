@@ -1,13 +1,13 @@
-"""Build the Semester 2 Senate co-sponsorship graph, detect communities, and load it into Neo4j.
+"""Build the Senate co-sponsorship graph and detect its communities (the Demo 1 analysis).
 
 Edge weight between two senators is the cosine (Salton) similarity of the bills they took
 part in. Each senator keeps their TOP_K strongest ties (the backbone), and Louvain finds the
-voting blocs on that backbone. ``analyse`` is also reused by ``load_analysis.py`` for Neptune.
-See the comment block below for the full design notes and usage.
+voting blocs on that backbone. ``load_analysis.py`` imports ``analyse`` and writes its results
+to Neptune. See the comment block below for the design notes.
 """
 ## @package senator_graph.build_graph_v2
 #  Semester 2 co-sponsorship graph: builds it from the expanded Senate corpus,
-#  detects communities, and loads a GraphRAG-ready graph into Neo4j.
+#  detects communities. load_analysis.py writes the results to Neptune.
 #
 #  What changed from Semester 1 (build_graph.py + run_clustering_v2.py):
 #    1. Corpus: S. only (4,236)  ->  S + S.Res. + S.J.Res. + S.Con.Res. (6,791)
@@ -23,20 +23,8 @@ See the comment block below for the full design notes and usage.
 #
 #  Edge weight (unchanged): w(A,B) = shared(A,B) / sqrt(|bills A| * |bills B|)
 #  (cosine / Salton similarity on bill participation)
-#
-#  Usage:
-#    python build_graph_v2.py --input bills_cache.json --dry-run    # compute only
-#    python build_graph_v2.py --input bills_cache.json --inspect    # show what is in Neo4j now
-#    python build_graph_v2.py --input bills_cache.json              # compute + load (MERGE)
-#    python build_graph_v2.py --input bills_cache.json --reset      # wipe Neo4j first, then load
-#
-#  Neo4j credentials come from .env: NEO4J_URI, NEO4J_USERNAME (or NEO4J_USER),
-#  NEO4J_PASSWORD, optional NEO4J_DATABASE.
 
-import os
-import json
 import math
-import argparse
 from collections import Counter, defaultdict
 from itertools import combinations
 
@@ -50,7 +38,6 @@ TOP_K = 10          # strongest ties kept per senator in the backbone
 RESOLUTION = 1.0    # Louvain resolution for communities
 SUB_RESOLUTION = 1.5  # Louvain resolution for sub-communities
 SEED = 42
-BATCH = 500
 
 
 # ---------------------------------------------------------------------------
@@ -254,201 +241,3 @@ def analyse(bills: list) -> dict:
                                 "isolated": 6, "artifact_community": "Vance + Rubio (2 bills each)"},
     }
     return {"G": G, "backbone": backbone_edges, "metrics": metrics}
-
-
-# ---------------------------------------------------------------------------
-# Neo4j
-# ---------------------------------------------------------------------------
-
-def neo4j_driver():
-    """Create a Neo4j driver from .env settings.
-
-    Returns:
-        Tuple of (driver, database name or None).
-
-    Raises:
-        SystemExit: If NEO4J_URI or NEO4J_PASSWORD is missing.
-    """
-    from dotenv import load_dotenv
-    from neo4j import GraphDatabase
-    load_dotenv()
-    uri = os.getenv("NEO4J_URI")
-    user = os.getenv("NEO4J_USERNAME") or os.getenv("NEO4J_USER") or "neo4j"
-    pwd = os.getenv("NEO4J_PASSWORD")
-    if not uri or not pwd:
-        raise SystemExit("Set NEO4J_URI and NEO4J_PASSWORD in .env")
-    return GraphDatabase.driver(uri, auth=(user, pwd)), os.getenv("NEO4J_DATABASE")
-
-
-def inspect(driver, db) -> None:
-    """Print node and relationship counts currently stored in Neo4j."""
-    with driver.session(database=db) as s:
-        print("Node labels:")
-        for r in s.run("MATCH (n) RETURN labels(n) AS l, count(*) AS c ORDER BY c DESC"):
-            print(f"  {r['l']}: {r['c']}")
-        print("Relationship types:")
-        for r in s.run("MATCH ()-[r]->() RETURN type(r) AS t, count(*) AS c ORDER BY c DESC"):
-            print(f"  {r['t']}: {r['c']}")
-
-
-def batched(rows, n=BATCH):
-    """Yield successive slices of ``rows`` with at most ``n`` items each."""
-    for i in range(0, len(rows), n):
-        yield rows[i:i + n]
-
-
-def load(driver, db, bills: list, result: dict, reset: bool) -> None:
-    """Write senators, bills, policy areas, co-sponsorship edges and communities to Neo4j.
-
-    Uses MERGE, so it is safe to run more than once.
-
-    Args:
-        driver: Neo4j driver.
-        db: Database name (None for the default).
-        bills: Bill records.
-        result: Output of ``analyse``.
-        reset: If True, delete the whole graph first.
-    """
-    G, backbone, m = result["G"], result["backbone"], result["metrics"]
-    with driver.session(database=db) as s:
-        if reset:
-            print("Deleting existing graph...")
-            s.run("MATCH (n) CALL (n) { DETACH DELETE n } IN TRANSACTIONS OF 2000 ROWS").consume()
-
-        for q in ["CREATE CONSTRAINT senator_id IF NOT EXISTS FOR (n:Senator) REQUIRE n.bioguideId IS UNIQUE",
-                  "CREATE CONSTRAINT bill_id IF NOT EXISTS FOR (n:Bill) REQUIRE n.billId IS UNIQUE",
-                  "CREATE CONSTRAINT policy_name IF NOT EXISTS FOR (n:PolicyArea) REQUIRE n.name IS UNIQUE",
-                  "CREATE CONSTRAINT community_id IF NOT EXISTS FOR (n:Community) REQUIRE n.communityId IS UNIQUE",
-                  "CREATE INDEX senator_name IF NOT EXISTS FOR (n:Senator) ON (n.name)"]:
-            s.run(q).consume()
-
-        senators = [{"bioguideId": n, **{k: v for k, v in d.items() if k != "distance"}}
-                    for n, d in G.nodes(data=True)]
-        for chunk in batched(senators):
-            s.run("""UNWIND $rows AS r
-                     MERGE (n:Senator {bioguideId: r.bioguideId})
-                     SET n.name = r.name, n.party = r.party, n.state = r.state,
-                         n.billCount = r.billCount, n.degree = r.degree, n.strength = r.strength,
-                         n.closeness = r.closeness, n.betweenness = r.betweenness,
-                         n.eigenvector = r.eigenvector, n.communityId = r.communityId,
-                         n.community = r.community, n.subCommunityId = r.subCommunityId,
-                         n.clustered = r.communityId IS NOT NULL""", rows=chunk).consume()
-        print(f"  Senator: {len(senators)}")
-
-        comms = [{"communityId": c["id"], "name": c["name"], "size": c["size"],
-                  "parties": json.dumps(c["parties"]), "mostCentral": c["mostCentral"],
-                  "crossParty": c["crossParty"]} for c in m["community_table"]]
-        s.run("""UNWIND $rows AS r
-                 MERGE (c:Community {communityId: r.communityId})
-                 SET c.name = r.name, c.size = r.size, c.parties = r.parties,
-                     c.mostCentral = r.mostCentral, c.crossParty = r.crossParty
-                 WITH c, r
-                 MATCH (s:Senator {communityId: r.communityId})
-                 MERGE (s)-[:MEMBER_OF]->(c)""", rows=comms).consume()
-        print(f"  Community: {len(comms)}")
-
-        edges = [{"a": a, "b": b, "shared": d["shared"], "weight": d["weight"],
-                  "backbone": tuple(sorted((a, b))) in backbone}
-                 for a, b, d in G.edges(data=True)]
-        for chunk in batched(edges, 2000):
-            s.run("""UNWIND $rows AS r
-                     MATCH (a:Senator {bioguideId: r.a}), (b:Senator {bioguideId: r.b})
-                     MERGE (a)-[e:CO_SPONSORS_WITH]-(b)
-                     SET e.shared = r.shared, e.weight = r.weight, e.backbone = r.backbone""",
-                  rows=chunk).consume()
-        print(f"  CO_SPONSORS_WITH: {len(edges)}")
-
-        rows = [{"billId": b["billId"], "type": b.get("Type"), "number": b.get("Number"),
-                 "title": b.get("Title"), "introduced": b.get("Introduced"),
-                 "status": b.get("Status"), "becameLaw": b.get("BecameLaw"),
-                 "policyArea": b.get("Subject"), "subjects": b.get("Keywords") or [],
-                 "latestAction": b.get("LatestAction"), "latestActionDate": b.get("LatestActionDate"),
-                 "cosponsorCount": b.get("CosponsorCount"), "url": b.get("url"),
-                 "sponsor": (b.get("Sponsor") or {}).get("bioguideId"),
-                 "cosponsors": [{"id": c["bioguideId"], "date": c.get("sponsorshipDate"),
-                                 "original": bool(c.get("isOriginalCosponsor"))}
-                                for c in b.get("Cosponsors") or [] if c.get("bioguideId")]}
-                for b in bills]
-        for i, chunk in enumerate(batched(rows)):
-            s.run("""UNWIND $rows AS r
-                     MERGE (b:Bill {billId: r.billId})
-                     SET b.type = r.type, b.number = r.number, b.title = r.title,
-                         b.introduced = r.introduced, b.status = r.status,
-                         b.becameLaw = r.becameLaw, b.policyArea = r.policyArea,
-                         b.subjects = r.subjects, b.latestAction = r.latestAction,
-                         b.latestActionDate = r.latestActionDate,
-                         b.cosponsorCount = r.cosponsorCount, b.url = r.url
-                     WITH b, r
-                     FOREACH (_ IN CASE WHEN r.policyArea IS NULL THEN [] ELSE [1] END |
-                       MERGE (p:PolicyArea {name: r.policyArea})
-                       MERGE (b)-[:IN_POLICY_AREA]->(p))
-                     CALL (b, r) {
-                       MATCH (s:Senator {bioguideId: r.sponsor})
-                       MERGE (s)-[:SPONSORED]->(b)
-                     }
-                     CALL (b, r) {
-                       UNWIND r.cosponsors AS c
-                       MATCH (s:Senator {bioguideId: c.id})
-                       MERGE (s)-[e:COSPONSORED]->(b)
-                       SET e.date = c.date, e.original = c.original
-                     }""", rows=chunk).consume()
-            print(f"  Bill: {min((i + 1) * BATCH, len(rows))}/{len(rows)}", end="\r")
-        print()
-    inspect(driver, db)
-
-
-# ---------------------------------------------------------------------------
-# Main
-# ---------------------------------------------------------------------------
-
-def main() -> None:
-    """Command-line entry point: compute the graph and optionally load it into Neo4j."""
-    ap = argparse.ArgumentParser(description="Build Semester 2 co-sponsorship graph and load into Neo4j.")
-    ap.add_argument("--input", default="bills_cache.json")
-    ap.add_argument("--congress", type=int, default=119)
-    ap.add_argument("--out", default="graph_v2_results.json")
-    ap.add_argument("--dry-run", action="store_true", help="Compute only; do not touch Neo4j.")
-    ap.add_argument("--inspect", action="store_true", help="Print what is in Neo4j now and exit.")
-    ap.add_argument("--reset", action="store_true", help="Delete everything in Neo4j before loading.")
-    args = ap.parse_args()
-
-    if args.inspect:
-        d, db = neo4j_driver()
-        inspect(d, db)
-        d.close()
-        return
-
-    with open(args.input, encoding="utf-8") as f:
-        bills = [b for b in json.load(f) if int(b.get("Congress") or 0) == args.congress]
-
-    result = analyse(bills)
-    m = result["metrics"]
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(m, f, indent=2)
-
-    print(f"Records: {m['records']}  {m['records_by_type']}")
-    print(f"Senators: {m['senators_total']} total, {m['senators_clustered']} clustered; "
-          f"excluded (<{MIN_BILLS} bills): {m['excluded_low_activity']}")
-    print(f"Edges: {m['edges_full']} full, {m['edges_backbone']} backbone (top-{TOP_K}); "
-          f"isolated: {m['isolated_in_backbone']}")
-    print(f"Communities: {m['communities']}  sub-communities: {m['sub_communities']}")
-    print(f"Modularity (backbone): {m['modularity_backbone']:.4f}   "
-          f"seed stability ARI: {m['seed_stability_ARI']:.3f}")
-    for c in m["community_table"]:
-        print(f"  [{c['id']}] {c['name']:40s} size={c['size']:3d} {c['parties']}  "
-              f"central: {', '.join(c['mostCentral'][:3])}")
-        if c["crossParty"]:
-            print(f"      cross-party members: {', '.join(c['crossParty'])}")
-    print(f"Saved metrics to {args.out}")
-
-    if args.dry_run:
-        return
-    d, db = neo4j_driver()
-    print("\nLoading into Neo4j...")
-    load(d, db, bills, result, args.reset)
-    d.close()
-    print("Done.")
-
-
-if __name__ == "__main__":
-    main()
