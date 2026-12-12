@@ -19,5 +19,5 @@ python-dotenv>=1.0   # reads the .env file
 # --- Optional ---
 # openai>=1.0        # only if you set LLM_PROVIDER=openai instead of Gemini
 # gunicorn>=21       # only for serving api.py on a server
-# flask-cors>=4.0    # only for backend/sponsor_bills (Aditi's API)
+# flask-cors>=4.0    # only for backend/sponsor_bills
 # pdoc>=14           # only to regenerate the HTML docs in doc/

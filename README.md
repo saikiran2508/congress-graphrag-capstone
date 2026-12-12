@@ -48,8 +48,8 @@ GraphRAG's entity linker misses rephrased questions, for example "Minnesota's se
 ├── requirements.txt        Python packages
 ├── .env.example            template for API keys and settings (copy to .env)
 ├── src/                    all Python code (see src/README.md for a per-file guide)
-│   ├── neptune_client.py       signed openCypher client for Neptune            (Aditi)
-│   ├── load_senate_graph.py    Senator nodes and CO_SPONSORS_WITH links from DynamoDB (Aditi)
+│   ├── neptune_client.py       signed openCypher client for Neptune
+│   ├── load_senate_graph.py    Senator nodes and CO_SPONSORS_WITH links from DynamoDB
 │   ├── build_graph_v2.py       graph, centrality, backbone, Louvain blocs (Demo 1 analysis)
 │   ├── topic_communities.py    issue coalitions and legislative focus groups
 │   ├── load_bills.py           Bill and PolicyArea nodes and links into Neptune
@@ -68,8 +68,8 @@ GraphRAG's entity linker misses rephrased questions, for example "Minnesota's se
 │   ├── bills_senate.py             Senate bills, resolutions -> Bills table (feeds the graph)
 │   ├── current_reps_ingestion.py   current members -> reps table (CLI)
 │   └── current_reps_lambda/        the same members ingestion as an AWS Lambda handler
-├── backend/sponsor_bills/  sponsor-bills API, Flask + Serverless Framework   (Aditi)
-├── frontend/               Congress map: co-sponsorship graph view and AI chat (Aditi)
+├── backend/sponsor_bills/  sponsor-bills API, Flask + Serverless Framework
+├── frontend/               Congress map: co-sponsorship graph view and AI chat
 ├── data/                   benchmark, answer key, graph export and every model answer
 ├── results/
 │   ├── demo2/              scored answers, summary tables and charts (Demo 2)
@@ -207,17 +207,13 @@ python score.py --final scores_reviewed.csv                       # step 2: tabl
 
 ---
 
-## Aditi's components
+## Website components
 
 - **`backend/sponsor_bills/`**: Flask API, `GET /bills/sponsor/<name>`, which returns a member's sponsored bills grouped by policy area from DynamoDB. Run it locally with `pip install flask flask-cors boto3 && python sponsor_bills.py` (port 5002); it needs AWS credentials with read access to the `Bills` table. Deploy it with the Serverless Framework: `npm install && npx serverless deploy --stage dev`.
 - **`frontend/`**: the map and chatbot files from the iCitizen React app (staging branch). They include the co-sponsorship graph view of the 119th Senate (`senateGraph119.json`, exported from Neptune) and the AI chat panel on each member's card. Live on staging: <https://staging.icitizen.com/congress>. See `frontend/README.md` for how to run them inside the app.
-- **`src/neptune_client.py`, `src/load_senate_graph.py`**: the Neptune connection and the first senator graph load.
 
 ## Contributions
-| Member | Work |
-|---|---|
-| Sai Kiran Gopu | Data ingestion (Senate bills and current members from Congress.gov into DynamoDB); backend analysis; graph building (Demo 1 analysis, bill and analysis loaders); GraphRAG; MCP server and agent; hybrid router and `/ask` API; benchmark, experiment and scoring; testing the map features |
-| Aditi Reddy Doma | Neptune client and senator graph loader; sponsor-bills API; co-sponsorship map overlay and the website's chatbot frontend |
+Sai Kiran Gopu and Aditi Reddy Doma contributed equally to this project, from the initial ideas and research questions through design, coding, evaluation and the website integration. Both authors worked on every part of the system: data ingestion, graph building and analysis, GraphRAG, the MCP server and agent, the hybrid router and `/ask` API, the evaluation, and the Congress map and chatbot frontend.
 
 ---
 

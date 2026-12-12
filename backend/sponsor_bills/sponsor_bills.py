@@ -1,4 +1,4 @@
-"""Sponsor-bills API for the iCitizen site (written by Aditi Reddy Doma).
+"""Sponsor-bills API for the iCitizen site.
 
 Flask app with a Serverless Framework config (serverless.yml) for AWS Lambda.
 ``GET /bills/sponsor/<name>`` returns every bill a member of Congress sponsored, grouped by

@@ -1,6 +1,6 @@
 """Add bills and policy areas to the congress-graph Neptune cluster.
 
-Adds to Aditi's existing senator graph (never deletes or changes it):
+Adds to the existing senator graph (never deletes or changes it):
   (:Bill {billId, congress, type, number, title, status, statusRaw, introduced,
           latestAction, latestActionDate, becameLaw, url, keywords, policyArea})
   (:PolicyArea {name})
@@ -27,7 +27,7 @@ import re
 from load_senate_graph import scan_bills
 from neptune_client import run, run_retry
 
-BATCH = 100  # same as Aditi's edge batch; larger batches failed on db.t3.medium
+BATCH = 100  # same as the senator-graph edge batch; larger batches failed on db.t3.medium
 
 # Counts from the Demo 1 Neo4j graph, used as the target in verify()
 NEO4J_TARGETS = {
@@ -139,7 +139,7 @@ AREA_Q = """
 UNWIND $rows AS r
 MERGE (:PolicyArea {name: r.name})
 """
-# MATCH (not MERGE) on Senator, so Aditi's senator nodes are never created or changed
+# MATCH (not MERGE) on Senator, so the existing senator nodes are never created or changed
 SPONSORED_Q = """
 UNWIND $rows AS r
 MATCH (s:Senator {bioguideId: r.s}), (b:Bill {billId: r.b})
@@ -199,7 +199,7 @@ def verify():
 
     senators = count("MATCH (s:Senator) RETURN count(s) AS n")
     links = count("MATCH ()-[r:CO_SPONSORS_WITH]->() RETURN count(r) AS n")
-    print(f"  Aditi's graph untouched: {senators} senators (expect 104), "
+    print(f"  Senator graph untouched: {senators} senators (expect 104), "
           f"{links} CO_SPONSORS_WITH (expect 5345)")
 
     agreed = count("MATCH (b:Bill {status: 'Agreed To'}) RETURN count(b) AS n")

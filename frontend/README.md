@@ -1,4 +1,4 @@
-# Frontend: Congress map with co-sponsorship graph and AI chat (Aditi Reddy Doma)
+# Frontend: Congress map with co-sponsorship graph and AI chat
 
 These are the map and chatbot files from the iCitizen React app, taken from the **staging** branch
 of the iCitizen frontend repository. The rest of the iCitizen site (polls, communities, login,

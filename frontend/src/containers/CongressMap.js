@@ -2,7 +2,7 @@
  * @file React page for the iCitizen Congress map (route /congress).
  * Renders the map markup, starts {@link initCongressMap} on mount, and wires the
  * login pop-up, comment toxicity warnings and rep-death notices to the map.
- * Part of the RIT DSCI 601/602 capstone frontend (Aditi Reddy Doma).
+ * Part of the RIT DSCI 601/602 capstone frontend.
  */
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import AuthPopup from "../components/AuthPopUp";

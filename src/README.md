@@ -10,7 +10,7 @@ DSCI 602 (Applied Data Science II), RIT, Fall 2026. Authors: Aditi Reddy Doma an
 
 ## Where it runs
 
-Neptune can only be reached from inside its VPC, so **every script runs in the SageMaker notebook `aws-neptune-congress-graph`** (JupyterLab, folder `/home/ec2-user/SageMaker`). Run each script in a notebook cell with `%run <script>.py`. Every script uses Aditi's `neptune_client.py`, which signs openCypher requests over HTTPS with IAM (SigV4).
+Neptune can only be reached from inside its VPC, so **every script runs in the SageMaker notebook `aws-neptune-congress-graph`** (JupyterLab, folder `/home/ec2-user/SageMaker`). Run each script in a notebook cell with `%run <script>.py`. Every script uses `neptune_client.py`, which signs openCypher requests over HTTPS with IAM (SigV4).
 
 **Setup (once):**
 ```python
@@ -30,8 +30,8 @@ JupyterLab blocks uploading dot-files, so write `.env` from a notebook cell with
 ### Already in the repo (used as they are)
 | File | What it is |
 |---|---|
-| `neptune_client.py` | Aditi's Neptune connection: `run(query, params)` and `run_retry(...)`. Every other script goes through it. |
-| `load_senate_graph.py` | Aditi's loader for Senator nodes and `CO_SPONSORS_WITH` links from DynamoDB. |
+| `neptune_client.py` | The Neptune connection: `run(query, params)` and `run_retry(...)`. Every other script goes through it. |
+| `load_senate_graph.py` | Loader for Senator nodes and `CO_SPONSORS_WITH` links from DynamoDB. |
 | `build_graph_v2.py`, `topic_communities.py` | The Demo 1 analysis functions: blocs, centrality, backbone, issue coalitions, focus groups. `load_analysis.py` imports them and writes the results to Neptune. |
 
 ### 1. Building the graph
@@ -40,7 +40,7 @@ JupyterLab blocks uploading dot-files, so write `.env` from a notebook cell with
 | `load_bills.py` | Adds 6,791 `Bill` nodes, 31 `PolicyArea` nodes, and the `SPONSORED`, `COSPONSORED {date, original}` and `IN_POLICY_AREA` links. It also **fixes the Demo 1 status bug**: 415 resolutions agreed to by unanimous consent were labeled "In Progress" and are now "Agreed To". The original value is kept in `statusRaw`. | `%run load_bills.py` (dry run)<br>`%run load_bills.py --write` |
 | `load_analysis.py` | Runs the Demo 1 analysis on the same data and writes the results to Neptune: the 3 blocs (52/30/19), centrality scores, backbone ties, 114 issue coalitions and 5 focus groups. In dry-run mode it compares the results with Demo 1; every check matched (ARI 0.977, modularity 0.5102). | `%run load_analysis.py` (dry run)<br>`%run load_analysis.py --write` |
 
-Both loaders use `MERGE` only, so running them twice is safe. They add data to Aditi's senator graph and never delete it. The one exception: `load_analysis.py` re-creates its own Community, IssueCoalition and FocusGroup nodes on each run. **Never run `DETACH DELETE` on the whole graph.**
+Both loaders use `MERGE` only, so running them twice is safe. They add data to the senator graph and never delete it. The one exception: `load_analysis.py` re-creates its own Community, IssueCoalition and FocusGroup nodes on each run. **Never run `DETACH DELETE` on the whole graph.**
 
 ### 2. Answering questions
 | File | What it does | Run |

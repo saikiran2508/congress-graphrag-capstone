@@ -299,7 +299,7 @@ only from those facts with citations. See the comment block below for the full d
 </span><span id="L-32"><a href="#L-32"><span class="linenos"> 32</span></a><span class="c1">#      adds the related facts (help_repair below); recorded as help_repair.</span>
 </span><span id="L-33"><a href="#L-33"><span class="linenos"> 33</span></a><span class="c1">#</span>
 </span><span id="L-34"><a href="#L-34"><span class="linenos"> 34</span></a><span class="c1">#  What changed from the Neo4j version:</span>
-</span><span id="L-35"><a href="#L-35"><span class="linenos"> 35</span></a><span class="c1">#    - Connection: Aditi's neptune_client.run (SigV4-signed, IAM auth) instead of</span>
+</span><span id="L-35"><a href="#L-35"><span class="linenos"> 35</span></a><span class="c1">#    - Connection: neptune_client.run (SigV4-signed, IAM auth) instead of</span>
 </span><span id="L-36"><a href="#L-36"><span class="linenos"> 36</span></a><span class="c1">#      the Neo4j driver. Must run inside the Neptune VPC (the congress-graph notebook).</span>
 </span><span id="L-37"><a href="#L-37"><span class="linenos"> 37</span></a><span class="c1">#    - Neo4j-only syntax (CALL (x) { ... } subqueries, list-index rank, ORDER BY</span>
 </span><span id="L-38"><a href="#L-38"><span class="linenos"> 38</span></a><span class="c1">#      on a CASE alias) is replaced by plain openCypher plus a little Python.</span>
@@ -437,14 +437,14 @@ only from those facts with citations. See the comment block below for the full d
 </span><span id="L-170"><a href="#L-170"><span class="linenos">170</span></a><span class="c1"># ---------------------------------------------------------------------------</span>
 </span><span id="L-171"><a href="#L-171"><span class="linenos">171</span></a>
 </span><span id="L-172"><a href="#L-172"><span class="linenos">172</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Graph</span><span class="p">:</span>
-</span><span id="L-173"><a href="#L-173"><span class="linenos">173</span></a><span class="w">    </span><span class="sd">"""Thin wrapper around Aditi's signed Neptune openCypher client.</span>
+</span><span id="L-173"><a href="#L-173"><span class="linenos">173</span></a><span class="w">    </span><span class="sd">"""Thin wrapper around the signed Neptune openCypher client.</span>
 </span><span id="L-174"><a href="#L-174"><span class="linenos">174</span></a>
 </span><span id="L-175"><a href="#L-175"><span class="linenos">175</span></a><span class="sd">    Records every query run for the current question in ``queries`` so the pipeline can show</span>
 </span><span id="L-176"><a href="#L-176"><span class="linenos">176</span></a><span class="sd">    exactly which graph lookups produced the facts.</span>
 </span><span id="L-177"><a href="#L-177"><span class="linenos">177</span></a><span class="sd">    """</span>
 </span><span id="L-178"><a href="#L-178"><span class="linenos">178</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span id="L-179"><a href="#L-179"><span class="linenos">179</span></a><span class="w">        </span><span class="sd">"""Import the Neptune client lazily and start an empty query log."""</span>
-</span><span id="L-180"><a href="#L-180"><span class="linenos">180</span></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">neptune_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">run</span>   <span class="c1"># Aditi's signed openCypher client</span>
+</span><span id="L-180"><a href="#L-180"><span class="linenos">180</span></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">neptune_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">run</span>   <span class="c1"># signed openCypher client</span>
 </span><span id="L-181"><a href="#L-181"><span class="linenos">181</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_run</span> <span class="o">=</span> <span class="n">run</span>
 </span><span id="L-182"><a href="#L-182"><span class="linenos">182</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">queries</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># openCypher run for the current question (shown for transparency)</span>
 </span><span id="L-183"><a href="#L-183"><span class="linenos">183</span></a>
@@ -1260,7 +1260,7 @@ only from those facts with citations. See the comment block below for the full d
                     <div class="attr variable">
             <span class="name">COMMON_WORD_NAMES</span>        =
 <input id="COMMON_WORD_NAMES-view-value" class="view-value-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
-            <label class="view-value-button pdoc-button" for="COMMON_WORD_NAMES-view-value"></label><span class="default_value">{&#39;booker&#39;, &#39;graham&#39;, &#39;lummis&#39;, &#39;reed&#39;, &#39;kelly&#39;, &#39;smith&#39;, &#39;king&#39;, &#39;budd&#39;, &#39;lee&#39;, &#39;young&#39;, &#39;scott&#39;, &#39;moody&#39;, &#39;marshall&#39;, &#39;kim&#39;, &#39;murray&#39;, &#39;risch&#39;, &#39;banks&#39;, &#39;paul&#39;, &#39;britt&#39;, &#39;rounds&#39;, &#39;hassan&#39;, &#39;justice&#39;, &#39;warner&#39;, &#39;kennedy&#39;}</span>
+            <label class="view-value-button pdoc-button" for="COMMON_WORD_NAMES-view-value"></label><span class="default_value">{&#39;lee&#39;, &#39;scott&#39;, &#39;justice&#39;, &#39;young&#39;, &#39;reed&#39;, &#39;graham&#39;, &#39;risch&#39;, &#39;warner&#39;, &#39;kelly&#39;, &#39;kennedy&#39;, &#39;smith&#39;, &#39;lummis&#39;, &#39;rounds&#39;, &#39;murray&#39;, &#39;kim&#39;, &#39;marshall&#39;, &#39;budd&#39;, &#39;king&#39;, &#39;paul&#39;, &#39;booker&#39;, &#39;moody&#39;, &#39;britt&#39;, &#39;hassan&#39;, &#39;banks&#39;}</span>
 
         
     </div>
@@ -1437,14 +1437,14 @@ only from those facts with citations. See the comment block below for the full d
     </div>
     <a class="headerlink" href="#Graph"></a>
             <div class="pdoc-code codehilite"><pre><span></span><span id="Graph-173"><a href="#Graph-173"><span class="linenos">173</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Graph</span><span class="p">:</span>
-</span><span id="Graph-174"><a href="#Graph-174"><span class="linenos">174</span></a><span class="w">    </span><span class="sd">"""Thin wrapper around Aditi's signed Neptune openCypher client.</span>
+</span><span id="Graph-174"><a href="#Graph-174"><span class="linenos">174</span></a><span class="w">    </span><span class="sd">"""Thin wrapper around the signed Neptune openCypher client.</span>
 </span><span id="Graph-175"><a href="#Graph-175"><span class="linenos">175</span></a>
 </span><span id="Graph-176"><a href="#Graph-176"><span class="linenos">176</span></a><span class="sd">    Records every query run for the current question in ``queries`` so the pipeline can show</span>
 </span><span id="Graph-177"><a href="#Graph-177"><span class="linenos">177</span></a><span class="sd">    exactly which graph lookups produced the facts.</span>
 </span><span id="Graph-178"><a href="#Graph-178"><span class="linenos">178</span></a><span class="sd">    """</span>
 </span><span id="Graph-179"><a href="#Graph-179"><span class="linenos">179</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span id="Graph-180"><a href="#Graph-180"><span class="linenos">180</span></a><span class="w">        </span><span class="sd">"""Import the Neptune client lazily and start an empty query log."""</span>
-</span><span id="Graph-181"><a href="#Graph-181"><span class="linenos">181</span></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">neptune_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">run</span>   <span class="c1"># Aditi's signed openCypher client</span>
+</span><span id="Graph-181"><a href="#Graph-181"><span class="linenos">181</span></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">neptune_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">run</span>   <span class="c1"># signed openCypher client</span>
 </span><span id="Graph-182"><a href="#Graph-182"><span class="linenos">182</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_run</span> <span class="o">=</span> <span class="n">run</span>
 </span><span id="Graph-183"><a href="#Graph-183"><span class="linenos">183</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">queries</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># openCypher run for the current question (shown for transparency)</span>
 </span><span id="Graph-184"><a href="#Graph-184"><span class="linenos">184</span></a>
@@ -1467,7 +1467,7 @@ only from those facts with citations. See the comment block below for the full d
 </span></pre></div>
 
 
-            <div class="docstring"><p>Thin wrapper around Aditi's signed Neptune openCypher client.</p>
+            <div class="docstring"><p>Thin wrapper around the signed Neptune openCypher client.</p>
 
 <p>Records every query run for the current question in <code><a href="#Graph.queries">queries</a></code> so the pipeline can show
 exactly which graph lookups produced the facts.</p>
@@ -1486,7 +1486,7 @@ exactly which graph lookups produced the facts.</p>
     <a class="headerlink" href="#Graph.__init__"></a>
             <div class="pdoc-code codehilite"><pre><span></span><span id="Graph.__init__-179"><a href="#Graph.__init__-179"><span class="linenos">179</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span id="Graph.__init__-180"><a href="#Graph.__init__-180"><span class="linenos">180</span></a><span class="w">        </span><span class="sd">"""Import the Neptune client lazily and start an empty query log."""</span>
-</span><span id="Graph.__init__-181"><a href="#Graph.__init__-181"><span class="linenos">181</span></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">neptune_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">run</span>   <span class="c1"># Aditi's signed openCypher client</span>
+</span><span id="Graph.__init__-181"><a href="#Graph.__init__-181"><span class="linenos">181</span></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">neptune_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">run</span>   <span class="c1"># signed openCypher client</span>
 </span><span id="Graph.__init__-182"><a href="#Graph.__init__-182"><span class="linenos">182</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_run</span> <span class="o">=</span> <span class="n">run</span>
 </span><span id="Graph.__init__-183"><a href="#Graph.__init__-183"><span class="linenos">183</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">queries</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># openCypher run for the current question (shown for transparency)</span>
 </span></pre></div>
@@ -2778,7 +2778,7 @@ still declines, now cites facts, and claims no vote.</p>
                 <section id="RETRY_CODES">
                     <div class="attr variable">
             <span class="name">RETRY_CODES</span>        =
-<span class="default_value">{500, 502, 503, 408, 504, 429}</span>
+<span class="default_value">{500, 408, 502, 503, 504, 429}</span>
 
         
     </div>

@@ -32,7 +32,7 @@ Usage:
 #      adds the related facts (help_repair below); recorded as help_repair.
 #
 #  What changed from the Neo4j version:
-#    - Connection: Aditi's neptune_client.run (SigV4-signed, IAM auth) instead of
+#    - Connection: neptune_client.run (SigV4-signed, IAM auth) instead of
 #      the Neo4j driver. Must run inside the Neptune VPC (the congress-graph notebook).
 #    - Neo4j-only syntax (CALL (x) { ... } subqueries, list-index rank, ORDER BY
 #      on a CASE alias) is replaced by plain openCypher plus a little Python.
@@ -170,14 +170,14 @@ def top_with_ties(rows: list, n: int, key: str = "n") -> list:
 # ---------------------------------------------------------------------------
 
 class Graph:
-    """Thin wrapper around Aditi's signed Neptune openCypher client.
+    """Thin wrapper around the signed Neptune openCypher client.
 
     Records every query run for the current question in ``queries`` so the pipeline can show
     exactly which graph lookups produced the facts.
     """
     def __init__(self):
         """Import the Neptune client lazily and start an empty query log."""
-        from neptune_client import run   # Aditi's signed openCypher client
+        from neptune_client import run   # signed openCypher client
         self._run = run
         self.queries = []  # openCypher run for the current question (shown for transparency)
 

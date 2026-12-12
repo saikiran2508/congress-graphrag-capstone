@@ -21,7 +21,7 @@ and writes the results into Neptune with the same labels graphrag.py expects:
 Neptune cannot store lists, so list values (mostCentral, crossParty, leaders,
 topAreas) are stored as text joined with "; ". graphrag.py splits them back.
 
-Safety: Aditi's senators and links only get NEW properties; nothing of hers is
+Safety: the existing senators and links only get NEW properties; nothing of theirs is
 removed or overwritten. The only thing ever deleted is this script's own
 Community / IssueCoalition / FocusGroup nodes, so a re-run starts them fresh.
 
@@ -221,7 +221,7 @@ UNWIND $rows AS r
 MATCH (s:Senator {bioguideId: r.s}), (c:Community {communityId: r.c})
 MERGE (s)-[:MEMBER_OF]->(c)
 """
-# Aditi stores each pair once (a -> b); match either direction
+# The senator graph stores each pair once (a -> b); match either direction
 BACKBONE_Q = """
 UNWIND $rows AS r
 MATCH (a:Senator {bioguideId: r.a})-[e:CO_SPONSORS_WITH]-(b:Senator {bioguideId: r.b})

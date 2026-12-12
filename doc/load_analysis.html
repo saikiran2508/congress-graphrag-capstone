@@ -140,7 +140,7 @@ load_analysis    </h1>
 <p>Neptune cannot store lists, so list values (mostCentral, crossParty, leaders,
 topAreas) are stored as text joined with "; ". graphrag.py splits them back.</p>
 
-<p>Safety: Aditi's senators and links only get NEW properties; nothing of hers is
+<p>Safety: the existing senators and links only get NEW properties; nothing of theirs is
 removed or overwritten. The only thing ever deleted is this script's own
 Community / IssueCoalition / FocusGroup nodes, so a re-run starts them fresh.</p>
 
@@ -178,7 +178,7 @@ neptune_client.py, load_senate_graph.py, build_graph_v2.py, topic_communities.py
 </span><span id="L-21"><a href="#L-21"><span class="linenos"> 21</span></a><span class="sd">Neptune cannot store lists, so list values (mostCentral, crossParty, leaders,</span>
 </span><span id="L-22"><a href="#L-22"><span class="linenos"> 22</span></a><span class="sd">topAreas) are stored as text joined with "; ". graphrag.py splits them back.</span>
 </span><span id="L-23"><a href="#L-23"><span class="linenos"> 23</span></a>
-</span><span id="L-24"><a href="#L-24"><span class="linenos"> 24</span></a><span class="sd">Safety: Aditi's senators and links only get NEW properties; nothing of hers is</span>
+</span><span id="L-24"><a href="#L-24"><span class="linenos"> 24</span></a><span class="sd">Safety: the existing senators and links only get NEW properties; nothing of theirs is</span>
 </span><span id="L-25"><a href="#L-25"><span class="linenos"> 25</span></a><span class="sd">removed or overwritten. The only thing ever deleted is this script's own</span>
 </span><span id="L-26"><a href="#L-26"><span class="linenos"> 26</span></a><span class="sd">Community / IssueCoalition / FocusGroup nodes, so a re-run starts them fresh.</span>
 </span><span id="L-27"><a href="#L-27"><span class="linenos"> 27</span></a>
@@ -378,7 +378,7 @@ neptune_client.py, load_senate_graph.py, build_graph_v2.py, topic_communities.py
 </span><span id="L-221"><a href="#L-221"><span class="linenos">221</span></a><span class="s2">MATCH (s:Senator {bioguideId: r.s}), (c:Community {communityId: r.c})</span>
 </span><span id="L-222"><a href="#L-222"><span class="linenos">222</span></a><span class="s2">MERGE (s)-[:MEMBER_OF]-&gt;(c)</span>
 </span><span id="L-223"><a href="#L-223"><span class="linenos">223</span></a><span class="s2">"""</span>
-</span><span id="L-224"><a href="#L-224"><span class="linenos">224</span></a><span class="c1"># Aditi stores each pair once (a -&gt; b); match either direction</span>
+</span><span id="L-224"><a href="#L-224"><span class="linenos">224</span></a><span class="c1"># The senator graph stores each pair once (a -&gt; b); match either direction</span>
 </span><span id="L-225"><a href="#L-225"><span class="linenos">225</span></a><span class="n">BACKBONE_Q</span> <span class="o">=</span> <span class="s2">"""</span>
 </span><span id="L-226"><a href="#L-226"><span class="linenos">226</span></a><span class="s2">UNWIND $rows AS r</span>
 </span><span id="L-227"><a href="#L-227"><span class="linenos">227</span></a><span class="s2">MATCH (a:Senator {bioguideId: r.a})-[e:CO_SPONSORS_WITH]-(b:Senator {bioguideId: r.b})</span>
