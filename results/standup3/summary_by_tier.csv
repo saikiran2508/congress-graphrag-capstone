@@ -1,0 +1,13 @@
+system,tier,correct_%,with_unsupported_claim_%
+gemini-3.5-flash-lite / graphrag,single,100.0,10.0
+gemini-3.5-flash-lite / graphrag,multi,100.0,0.0
+gemini-3.5-flash-lite / graphrag,community,100.0,0.0
+gemini-3.5-flash-lite / graphrag,robust,0.0,0.0
+gemini-3.5-flash-lite / mcp_agent,single,100.0,20.0
+gemini-3.5-flash-lite / mcp_agent,multi,100.0,0.0
+gemini-3.5-flash-lite / mcp_agent,community,100.0,0.0
+gemini-3.5-flash-lite / mcp_agent,robust,90.0,0.0
+gemini-3.5-flash-lite / hybrid,single,100.0,10.0
+gemini-3.5-flash-lite / hybrid,multi,100.0,0.0
+gemini-3.5-flash-lite / hybrid,community,100.0,0.0
+gemini-3.5-flash-lite / hybrid,robust,90.0,0.0

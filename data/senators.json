@@ -1,0 +1,522 @@
+[
+ {
+  "id": "T000250",
+  "name": "John Thune",
+  "party": "R"
+ },
+ {
+  "id": "S000148",
+  "name": "Charles E. Schumer",
+  "party": "D"
+ },
+ {
+  "id": "B001299",
+  "name": "Jim Banks",
+  "party": "R"
+ },
+ {
+  "id": "C001095",
+  "name": "Tom Cotton",
+  "party": "R"
+ },
+ {
+  "id": "M001242",
+  "name": "Bernie Moreno",
+  "party": "R"
+ },
+ {
+  "id": "C001088",
+  "name": "Christopher A. Coons",
+  "party": "D"
+ },
+ {
+  "id": "G000359",
+  "name": "Lindsey Graham",
+  "party": "R"
+ },
+ {
+  "id": "B001288",
+  "name": "Cory Booker",
+  "party": "D"
+ },
+ {
+  "id": "B001243",
+  "name": "Marsha Blackburn",
+  "party": "R"
+ },
+ {
+  "id": "T000476",
+  "name": "Thomas Roland Tillis",
+  "party": "R"
+ },
+ {
+  "id": "S001208",
+  "name": "Elissa Slotkin",
+  "party": "D"
+ },
+ {
+  "id": "B001305",
+  "name": "Ted Budd",
+  "party": "R"
+ },
+ {
+  "id": "K000384",
+  "name": "Timothy M. Kaine",
+  "party": "D"
+ },
+ {
+  "id": "S001217",
+  "name": "Rick Scott",
+  "party": "R"
+ },
+ {
+  "id": "M001244",
+  "name": "Ashley Moody",
+  "party": "R"
+ },
+ {
+  "id": "W000805",
+  "name": "Mark R. Warner",
+  "party": "D"
+ },
+ {
+  "id": "E000295",
+  "name": "Joni Ernst",
+  "party": "R"
+ },
+ {
+  "id": "S001181",
+  "name": "Jeanne Shaheen",
+  "party": "D"
+ },
+ {
+  "id": "B001319",
+  "name": "Katie Britt",
+  "party": "R"
+ },
+ {
+  "id": "R000608",
+  "name": "Jacky Rosen",
+  "party": "D"
+ },
+ {
+  "id": "G000555",
+  "name": "Kirsten E. Gillibrand",
+  "party": "D"
+ },
+ {
+  "id": "W000817",
+  "name": "Elizabeth A. Warren",
+  "party": "D"
+ },
+ {
+  "id": "H001089",
+  "name": "Josh Hawley",
+  "party": "R"
+ },
+ {
+  "id": "C001113",
+  "name": "Catherine Cortez Masto",
+  "party": "D"
+ },
+ {
+  "id": "G000574",
+  "name": "Ruben Gallego",
+  "party": "D"
+ },
+ {
+  "id": "C001096",
+  "name": "Kevin Cramer",
+  "party": "R"
+ },
+ {
+  "id": "V000128",
+  "name": "Chris Van Hollen",
+  "party": "D"
+ },
+ {
+  "id": "S001203",
+  "name": "Tina Smith",
+  "party": "D"
+ },
+ {
+  "id": "W000790",
+  "name": "Raphael Warnock",
+  "party": "D"
+ },
+ {
+  "id": "F000479",
+  "name": "John K. Fetterman",
+  "party": "D"
+ },
+ {
+  "id": "K000394",
+  "name": "Andy Kim",
+  "party": "D"
+ },
+ {
+  "id": "B001303",
+  "name": "Lisa Blunt Rochester",
+  "party": "D"
+ },
+ {
+  "id": "A000382",
+  "name": "Angela Alsobrooks",
+  "party": "D"
+ },
+ {
+  "id": "D000563",
+  "name": "Richard J. Durbin",
+  "party": "D"
+ },
+ {
+  "id": "B001277",
+  "name": "Richard Blumenthal",
+  "party": "D"
+ },
+ {
+  "id": "D000622",
+  "name": "Tammy Duckworth",
+  "party": "D"
+ },
+ {
+  "id": "S000033",
+  "name": "Bernie Sanders",
+  "party": "I"
+ },
+ {
+  "id": "K000383",
+  "name": "Angus S. King",
+  "party": "I"
+ },
+ {
+  "id": "K000393",
+  "name": "John Kennedy",
+  "party": "R"
+ },
+ {
+  "id": "C001098",
+  "name": "Ted Cruz",
+  "party": "R"
+ },
+ {
+  "id": "W000802",
+  "name": "Sheldon Whitehouse",
+  "party": "D"
+ },
+ {
+  "id": "P000145",
+  "name": "Alex Padilla",
+  "party": "D"
+ },
+ {
+  "id": "S001194",
+  "name": "Brian Schatz",
+  "party": "D"
+ },
+ {
+  "id": "W000437",
+  "name": "Roger F. Wicker",
+  "party": "R"
+ },
+ {
+  "id": "M000934",
+  "name": "Jerry Moran",
+  "party": "R"
+ },
+ {
+  "id": "C001075",
+  "name": "Bill Cassidy",
+  "party": "R"
+ },
+ {
+  "id": "G000386",
+  "name": "Chuck Grassley",
+  "party": "R"
+ },
+ {
+  "id": "H001076",
+  "name": "Maggie Hassan",
+  "party": "D"
+ },
+ {
+  "id": "H001079",
+  "name": "Cindy Hyde-Smith",
+  "party": "R"
+ },
+ {
+  "id": "C000127",
+  "name": "Maria Cantwell",
+  "party": "D"
+ },
+ {
+  "id": "K000367",
+  "name": "Amy Klobuchar",
+  "party": "D"
+ },
+ {
+  "id": "C001047",
+  "name": "Shelley Moore Capito",
+  "party": "R"
+ },
+ {
+  "id": "Y000064",
+  "name": "Todd Young",
+  "party": "R"
+ },
+ {
+  "id": "K000377",
+  "name": "Mark Kelly",
+  "party": "D"
+ },
+ {
+  "id": "R000584",
+  "name": "James E. Risch",
+  "party": "R"
+ },
+ {
+  "id": "L000570",
+  "name": "Ben R. Luj\u00e1n",
+  "party": "D"
+ },
+ {
+  "id": "B001267",
+  "name": "Michael Bennet",
+  "party": "D"
+ },
+ {
+  "id": "L000571",
+  "name": "Cynthia M. Lummis",
+  "party": "R"
+ },
+ {
+  "id": "J000312",
+  "name": "James C. Justice",
+  "party": "R"
+ },
+ {
+  "id": "C000880",
+  "name": "Mike Crapo",
+  "party": "R"
+ },
+ {
+  "id": "M001243",
+  "name": "David H. McCormick",
+  "party": "R"
+ },
+ {
+  "id": "L000575",
+  "name": "James Lankford",
+  "party": "R"
+ },
+ {
+  "id": "C001056",
+  "name": "John Cornyn",
+  "party": "R"
+ },
+ {
+  "id": "M001176",
+  "name": "Jeff Merkley",
+  "party": "D"
+ },
+ {
+  "id": "F000463",
+  "name": "Deb Fischer",
+  "party": "R"
+ },
+ {
+  "id": "L000577",
+  "name": "Mike Lee",
+  "party": "R"
+ },
+ {
+  "id": "C001035",
+  "name": "Susan M. Collins",
+  "party": "R"
+ },
+ {
+  "id": "P000603",
+  "name": "Rand Paul",
+  "party": "R"
+ },
+ {
+  "id": "P000595",
+  "name": "Gary Peters",
+  "party": "D"
+ },
+ {
+  "id": "H001046",
+  "name": "Martin Heinrich",
+  "party": "D"
+ },
+ {
+  "id": "D000618",
+  "name": "Steve Daines",
+  "party": "R"
+ },
+ {
+  "id": "M000133",
+  "name": "Edward J. Markey",
+  "party": "D"
+ },
+ {
+  "id": "W000779",
+  "name": "Ron Wyden",
+  "party": "D"
+ },
+ {
+  "id": "S001150",
+  "name": "Adam B. Schiff",
+  "party": "D"
+ },
+ {
+  "id": "R000122",
+  "name": "John F. Reed",
+  "party": "D"
+ },
+ {
+  "id": "R000605",
+  "name": "Mike Rounds",
+  "party": "R"
+ },
+ {
+  "id": "W000800",
+  "name": "Peter Welch",
+  "party": "D"
+ },
+ {
+  "id": "H001042",
+  "name": "Mazie K. Hirono",
+  "party": "D"
+ },
+ {
+  "id": "M001153",
+  "name": "Lisa Murkowski",
+  "party": "R"
+ },
+ {
+  "id": "M001111",
+  "name": "Patty Murray",
+  "party": "D"
+ },
+ {
+  "id": "S001198",
+  "name": "Dan Sullivan",
+  "party": "R"
+ },
+ {
+  "id": "H000601",
+  "name": "Bill Hagerty",
+  "party": "R"
+ },
+ {
+  "id": "S001227",
+  "name": "Eric S. Schmitt",
+  "party": "R"
+ },
+ {
+  "id": "B001261",
+  "name": "John Barrasso",
+  "party": "R"
+ },
+ {
+  "id": "S001232",
+  "name": "Tim Sheehy",
+  "party": "R"
+ },
+ {
+  "id": "H000273",
+  "name": "John W. Hickenlooper",
+  "party": "D"
+ },
+ {
+  "id": "M001198",
+  "name": "Roger Marshall",
+  "party": "R"
+ },
+ {
+  "id": "R000618",
+  "name": "Pete Ricketts",
+  "party": "R"
+ },
+ {
+  "id": "B001230",
+  "name": "Tammy Baldwin",
+  "party": "D"
+ },
+ {
+  "id": "B001236",
+  "name": "John Boozman",
+  "party": "R"
+ },
+ {
+  "id": "H001061",
+  "name": "John Hoeven",
+  "party": "R"
+ },
+ {
+  "id": "M001169",
+  "name": "Christopher S. Murphy",
+  "party": "D"
+ },
+ {
+  "id": "O000174",
+  "name": "Jon Ossoff",
+  "party": "D"
+ },
+ {
+  "id": "M001190",
+  "name": "Markwayne Mullin",
+  "party": "R"
+ },
+ {
+  "id": "G000608",
+  "name": "Darline Graham",
+  "party": "R"
+ },
+ {
+  "id": "T000278",
+  "name": "Tommy Tuberville",
+  "party": "R"
+ },
+ {
+  "id": "C001114",
+  "name": "John Curtis",
+  "party": "R"
+ },
+ {
+  "id": "S001184",
+  "name": "Tim Scott",
+  "party": "R"
+ },
+ {
+  "id": "A000383",
+  "name": "Alan Stuart Armstrong",
+  "party": "R"
+ },
+ {
+  "id": "H001104",
+  "name": "Jon Husted",
+  "party": "R"
+ },
+ {
+  "id": "J000293",
+  "name": "Ron Johnson",
+  "party": "R"
+ },
+ {
+  "id": "M000355",
+  "name": "Mitch McConnell",
+  "party": "R"
+ },
+ {
+  "id": "R000595",
+  "name": "Marco Rubio",
+  "party": "R"
+ },
+ {
+  "id": "V000137",
+  "name": "J. D. Vance",
+  "party": "R"
+ }
+]

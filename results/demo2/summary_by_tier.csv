@@ -1,0 +1,16 @@
+system,tier,correct_%,with_unsupported_claim_%
+gemini-3.5-flash-lite / baseline,single,0.0,0.0
+gemini-3.5-flash-lite / baseline,multi,0.0,0.0
+gemini-3.5-flash-lite / baseline,community,0.0,10.0
+gemini-3.5-flash-lite / baseline_open,single,0.0,40.0
+gemini-3.5-flash-lite / baseline_open,multi,10.0,60.0
+gemini-3.5-flash-lite / baseline_open,community,0.0,50.0
+"gemini-3.1-pro (app, no graph)",single,0.0,20.0
+"gemini-3.1-pro (app, no graph)",multi,0.0,90.0
+"gemini-3.1-pro (app, no graph)",community,10.0,60.0
+gemini-3.5-flash-lite / graphrag,single,100.0,0.0
+gemini-3.5-flash-lite / graphrag,multi,100.0,0.0
+gemini-3.5-flash-lite / graphrag,community,100.0,0.0
+gemini-3.5-flash-lite / mcp_agent,single,90.0,10.0
+gemini-3.5-flash-lite / mcp_agent,multi,90.0,0.0
+gemini-3.5-flash-lite / mcp_agent,community,90.0,10.0

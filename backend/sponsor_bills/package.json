@@ -1,0 +1,11 @@
+{
+  "name": "sponsor-bills-api",
+  "version": "1.0.0",
+  "description": "Bills API for Representative Sponsors",
+  "scripts": {
+    "deploy": "sls deploy --stage prod"
+  },
+  "devDependencies": {
+    "serverless": "^4.0.0"
+  }
+}

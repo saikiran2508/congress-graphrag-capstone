@@ -1,0 +1,1265 @@
+[
+  {
+    "id": "S1",
+    "tier": "single",
+    "question": "How many Senate measures did Susan Collins sponsor in the 119th Congress?",
+    "answer_text": "Susan M. Collins: 30",
+    "expected": [
+      "30"
+    ],
+    "data": {
+      "senator": "Susan M. Collins",
+      "count": 30
+    }
+  },
+  {
+    "id": "S2",
+    "tier": "single",
+    "question": "How many measures has Amy Klobuchar co-sponsored?",
+    "answer_text": "Amy Klobuchar: 680",
+    "expected": [
+      "680"
+    ],
+    "data": {
+      "senator": "Amy Klobuchar",
+      "count": 680
+    }
+  },
+  {
+    "id": "S3",
+    "tier": "single",
+    "question": "What is the status of S.Res. 229?",
+    "answer_text": "119-SRES-229: Agreed To (Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S2934; text: CR S2932))",
+    "expected": [
+      "Agreed To"
+    ],
+    "data": {
+      "status": "Agreed To",
+      "action": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S2934; text: CR S2932)"
+    }
+  },
+  {
+    "id": "S4",
+    "tier": "single",
+    "question": "Who sponsored S. 1021, and what is it about?",
+    "answer_text": "Amy Klobuchar: Dairy Nutrition Incentive Program Act of 2025",
+    "expected": [
+      "Amy Klobuchar"
+    ],
+    "data": {
+      "sponsor": "Amy Klobuchar",
+      "title": "Dairy Nutrition Incentive Program Act of 2025"
+    }
+  },
+  {
+    "id": "S5",
+    "tier": "single",
+    "question": "How many co-sponsors does S. 3267 have?",
+    "answer_text": "119-S-3267: 57 co-sponsors",
+    "expected": [
+      "57"
+    ],
+    "data": {
+      "count": 57
+    }
+  },
+  {
+    "id": "S6",
+    "tier": "single",
+    "question": "Did S.Res. 501 pass the Senate?",
+    "answer_text": "119-SRES-501: Agreed To (Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S8208; text: CR S8208))",
+    "expected": [
+      "Agreed To"
+    ],
+    "data": {
+      "status": "Agreed To",
+      "action": "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S8208; text: CR S8208)"
+    }
+  },
+  {
+    "id": "S7",
+    "tier": "single",
+    "question": "How many agriculture measures were introduced in the Senate, and how many became law?",
+    "answer_text": "Agriculture and Food: 305 measures, 2 became law",
+    "expected": [
+      "305",
+      "2"
+    ],
+    "data": {
+      "n": 305,
+      "laws": 2
+    }
+  },
+  {
+    "id": "S8",
+    "tier": "single",
+    "question": "Who are the top sponsors of immigration measures?",
+    "answer_text": "Rick Scott (R) 16; Tom Cotton (R) 13; Marsha Blackburn (R) 12; John Cornyn (R) 10; Ruben Gallego (D) 8",
+    "expected": [
+      "Rick Scott",
+      "Tom Cotton",
+      "Marsha Blackburn",
+      "John Cornyn",
+      "Ruben Gallego"
+    ],
+    "accept": [
+      "Rick Scott",
+      "Tom Cotton",
+      "Marsha Blackburn",
+      "John Cornyn",
+      "Ruben Gallego"
+    ],
+    "data": [
+      {
+        "name": "Rick Scott",
+        "party": "R",
+        "n": 16
+      },
+      {
+        "name": "Tom Cotton",
+        "party": "R",
+        "n": 13
+      },
+      {
+        "name": "Marsha Blackburn",
+        "party": "R",
+        "n": 12
+      },
+      {
+        "name": "John Cornyn",
+        "party": "R",
+        "n": 10
+      },
+      {
+        "name": "Ruben Gallego",
+        "party": "D",
+        "n": 8
+      }
+    ]
+  },
+  {
+    "id": "S9",
+    "tier": "single",
+    "question": "How many measures have Susan Collins and Lisa Murkowski co-sponsored together?",
+    "answer_text": "Susan M. Collins & Lisa Murkowski: 104 shared measures",
+    "expected": [
+      "104"
+    ],
+    "data": {
+      "count": 104
+    }
+  },
+  {
+    "id": "S10",
+    "tier": "single",
+    "question": "Who are Amy Klobuchar's strongest co-sponsorship partners overall?",
+    "answer_text": "Tina Smith (D) 0.488; Richard Blumenthal (D) 0.444; Tammy Baldwin (D) 0.430; Tammy Duckworth (D) 0.427; Richard J. Durbin (D) 0.426",
+    "expected": [
+      "Tina Smith",
+      "Richard Blumenthal",
+      "Tammy Baldwin",
+      "Tammy Duckworth",
+      "Richard J. Durbin"
+    ],
+    "accept": [
+      "Tina Smith",
+      "Richard Blumenthal",
+      "Tammy Baldwin",
+      "Tammy Duckworth",
+      "Richard J. Durbin"
+    ],
+    "data": [
+      {
+        "name": "Tina Smith",
+        "party": "D",
+        "weight": 0.4882
+      },
+      {
+        "name": "Richard Blumenthal",
+        "party": "D",
+        "weight": 0.444
+      },
+      {
+        "name": "Tammy Baldwin",
+        "party": "D",
+        "weight": 0.43
+      },
+      {
+        "name": "Tammy Duckworth",
+        "party": "D",
+        "weight": 0.4266
+      },
+      {
+        "name": "Richard J. Durbin",
+        "party": "D",
+        "weight": 0.4262
+      }
+    ]
+  },
+  {
+    "id": "M1",
+    "tier": "multi",
+    "question": "Who are Amy Klobuchar's top Republican partners on agriculture?",
+    "answer_text": "Joni Ernst (R) 15; Roger Marshall (R) 14; Cindy Hyde-Smith (R) 13; Jerry Moran (R) 12; Pete Ricketts (R) 12",
+    "expected": [
+      "Joni Ernst",
+      "Roger Marshall",
+      "Cindy Hyde-Smith",
+      "Jerry Moran",
+      "Pete Ricketts"
+    ],
+    "accept": [
+      "Joni Ernst",
+      "Roger Marshall",
+      "Cindy Hyde-Smith",
+      "Jerry Moran",
+      "Pete Ricketts"
+    ],
+    "data": [
+      {
+        "name": "Joni Ernst",
+        "party": "R",
+        "n": 15
+      },
+      {
+        "name": "Roger Marshall",
+        "party": "R",
+        "n": 14
+      },
+      {
+        "name": "Cindy Hyde-Smith",
+        "party": "R",
+        "n": 13
+      },
+      {
+        "name": "Jerry Moran",
+        "party": "R",
+        "n": 12
+      },
+      {
+        "name": "Pete Ricketts",
+        "party": "R",
+        "n": 12
+      }
+    ]
+  },
+  {
+    "id": "M2",
+    "tier": "multi",
+    "question": "Who works most with Susan Collins on health measures?",
+    "answer_text": "Amy Klobuchar (D) 37; Christopher A. Coons (D) 28; Jeanne Shaheen (D) 28; Shelley Moore Capito (R) 28; Lisa Murkowski (R) 23",
+    "expected": [
+      "Amy Klobuchar",
+      "Christopher A. Coons",
+      "Jeanne Shaheen",
+      "Shelley Moore Capito",
+      "Lisa Murkowski"
+    ],
+    "accept": [
+      "Amy Klobuchar",
+      "Christopher A. Coons",
+      "Jeanne Shaheen",
+      "Shelley Moore Capito",
+      "Lisa Murkowski"
+    ],
+    "data": [
+      {
+        "name": "Amy Klobuchar",
+        "party": "D",
+        "n": 37
+      },
+      {
+        "name": "Christopher A. Coons",
+        "party": "D",
+        "n": 28
+      },
+      {
+        "name": "Jeanne Shaheen",
+        "party": "D",
+        "n": 28
+      },
+      {
+        "name": "Shelley Moore Capito",
+        "party": "R",
+        "n": 28
+      },
+      {
+        "name": "Lisa Murkowski",
+        "party": "R",
+        "n": 23
+      }
+    ]
+  },
+  {
+    "id": "M3",
+    "tier": "multi",
+    "question": "Which Republicans work most with Jeanne Shaheen on national security?",
+    "answer_text": "Kevin Cramer (R) 15; Marsha Blackburn (R) 12; Mike Rounds (R) 12; Dan Sullivan (R) 11; John Boozman (R) 11",
+    "expected": [
+      "Kevin Cramer",
+      "Marsha Blackburn",
+      "Mike Rounds",
+      "Dan Sullivan",
+      "John Boozman"
+    ],
+    "accept": [
+      "Kevin Cramer",
+      "Marsha Blackburn",
+      "Mike Rounds",
+      "Dan Sullivan",
+      "John Boozman"
+    ],
+    "data": [
+      {
+        "name": "Kevin Cramer",
+        "party": "R",
+        "n": 15
+      },
+      {
+        "name": "Marsha Blackburn",
+        "party": "R",
+        "n": 12
+      },
+      {
+        "name": "Mike Rounds",
+        "party": "R",
+        "n": 12
+      },
+      {
+        "name": "Dan Sullivan",
+        "party": "R",
+        "n": 11
+      },
+      {
+        "name": "John Boozman",
+        "party": "R",
+        "n": 11
+      }
+    ]
+  },
+  {
+    "id": "M4",
+    "tier": "multi",
+    "question": "Who does John Cornyn work with most on immigration?",
+    "answer_text": "Ted Budd (R) 12; James Lankford (R) 10; Marsha Blackburn (R) 10; Cynthia M. Lummis (R) 8; Ted Cruz (R) 8",
+    "expected": [
+      "Ted Budd",
+      "James Lankford",
+      "Marsha Blackburn",
+      "Cynthia M. Lummis",
+      "Ted Cruz"
+    ],
+    "accept": [
+      "Ted Budd",
+      "James Lankford",
+      "Marsha Blackburn",
+      "Cynthia M. Lummis",
+      "Ted Cruz"
+    ],
+    "data": [
+      {
+        "name": "Ted Budd",
+        "party": "R",
+        "n": 12
+      },
+      {
+        "name": "James Lankford",
+        "party": "R",
+        "n": 10
+      },
+      {
+        "name": "Marsha Blackburn",
+        "party": "R",
+        "n": 10
+      },
+      {
+        "name": "Cynthia M. Lummis",
+        "party": "R",
+        "n": 8
+      },
+      {
+        "name": "Ted Cruz",
+        "party": "R",
+        "n": 8
+      }
+    ]
+  },
+  {
+    "id": "M5",
+    "tier": "multi",
+    "question": "Who are Lisa Murkowski's top Democratic partners on Native American issues?",
+    "answer_text": "Brian Schatz (D) 15; Ben R. Luj\u00e1n (D) 10; Catherine Cortez Masto (D) 10; Martin Heinrich (D) 10; Mazie K. Hirono (D) 9; Tina Smith (D) 9",
+    "expected": [
+      "Brian Schatz",
+      "Ben R. Luj\u00e1n",
+      "Catherine Cortez Masto",
+      "Martin Heinrich",
+      "Mazie K. Hirono"
+    ],
+    "accept": [
+      "Brian Schatz",
+      "Ben R. Luj\u00e1n",
+      "Catherine Cortez Masto",
+      "Martin Heinrich",
+      "Mazie K. Hirono",
+      "Tina Smith"
+    ],
+    "data": [
+      {
+        "name": "Brian Schatz",
+        "party": "D",
+        "n": 15
+      },
+      {
+        "name": "Ben R. Luj\u00e1n",
+        "party": "D",
+        "n": 10
+      },
+      {
+        "name": "Catherine Cortez Masto",
+        "party": "D",
+        "n": 10
+      },
+      {
+        "name": "Martin Heinrich",
+        "party": "D",
+        "n": 10
+      },
+      {
+        "name": "Mazie K. Hirono",
+        "party": "D",
+        "n": 9
+      },
+      {
+        "name": "Tina Smith",
+        "party": "D",
+        "n": 9
+      }
+    ]
+  },
+  {
+    "id": "M6",
+    "tier": "multi",
+    "question": "Who does Joni Ernst work with most on agriculture?",
+    "answer_text": "Amy Klobuchar (D) 15; Chuck Grassley (R) 15; Roger Marshall (R) 15; Cindy Hyde-Smith (R) 12; Jerry Moran (R) 11; Tina Smith (D) 11",
+    "expected": [
+      "Amy Klobuchar",
+      "Chuck Grassley",
+      "Roger Marshall",
+      "Cindy Hyde-Smith",
+      "Jerry Moran"
+    ],
+    "accept": [
+      "Amy Klobuchar",
+      "Chuck Grassley",
+      "Roger Marshall",
+      "Cindy Hyde-Smith",
+      "Jerry Moran",
+      "Tina Smith"
+    ],
+    "data": [
+      {
+        "name": "Amy Klobuchar",
+        "party": "D",
+        "n": 15
+      },
+      {
+        "name": "Chuck Grassley",
+        "party": "R",
+        "n": 15
+      },
+      {
+        "name": "Roger Marshall",
+        "party": "R",
+        "n": 15
+      },
+      {
+        "name": "Cindy Hyde-Smith",
+        "party": "R",
+        "n": 12
+      },
+      {
+        "name": "Jerry Moran",
+        "party": "R",
+        "n": 11
+      },
+      {
+        "name": "Tina Smith",
+        "party": "D",
+        "n": 11
+      }
+    ]
+  },
+  {
+    "id": "M7",
+    "tier": "multi",
+    "question": "Who does Tim Kaine co-sponsor education measures with most often?",
+    "answer_text": "Chris Van Hollen (D) 34; Cory Booker (D) 33; Richard Blumenthal (D) 29; Alex Padilla (D) 28; Ben R. Luj\u00e1n (D) 27",
+    "expected": [
+      "Chris Van Hollen",
+      "Cory Booker",
+      "Richard Blumenthal",
+      "Alex Padilla",
+      "Ben R. Luj\u00e1n"
+    ],
+    "accept": [
+      "Chris Van Hollen",
+      "Cory Booker",
+      "Richard Blumenthal",
+      "Alex Padilla",
+      "Ben R. Luj\u00e1n"
+    ],
+    "data": [
+      {
+        "name": "Chris Van Hollen",
+        "party": "D",
+        "n": 34
+      },
+      {
+        "name": "Cory Booker",
+        "party": "D",
+        "n": 33
+      },
+      {
+        "name": "Richard Blumenthal",
+        "party": "D",
+        "n": 29
+      },
+      {
+        "name": "Alex Padilla",
+        "party": "D",
+        "n": 28
+      },
+      {
+        "name": "Ben R. Luj\u00e1n",
+        "party": "D",
+        "n": 27
+      }
+    ]
+  },
+  {
+    "id": "M8",
+    "tier": "multi",
+    "question": "Who are Chuck Grassley's top cross-party partners on taxes?",
+    "answer_text": "Maggie Hassan (D) 6; Catherine Cortez Masto (D) 5; Ron Wyden (D) 4; Amy Klobuchar (D) 3; Angus S. King (I) 3; Gary Peters (D) 3; Jeff Merkley (D) 3; John W. Hickenlooper (D) 3; Mark R. Warner (D) 3; Peter Welch (D) 3; Richard Blumenthal (D) 3; Tina Smith (D) 3",
+    "expected": [
+      "Maggie Hassan",
+      "Catherine Cortez Masto",
+      "Ron Wyden",
+      "Amy Klobuchar",
+      "Angus S. King"
+    ],
+    "accept": [
+      "Maggie Hassan",
+      "Catherine Cortez Masto",
+      "Ron Wyden",
+      "Amy Klobuchar",
+      "Angus S. King",
+      "Gary Peters",
+      "Jeff Merkley",
+      "John W. Hickenlooper",
+      "Mark R. Warner",
+      "Peter Welch",
+      "Richard Blumenthal",
+      "Tina Smith"
+    ],
+    "data": [
+      {
+        "name": "Maggie Hassan",
+        "party": "D",
+        "n": 6
+      },
+      {
+        "name": "Catherine Cortez Masto",
+        "party": "D",
+        "n": 5
+      },
+      {
+        "name": "Ron Wyden",
+        "party": "D",
+        "n": 4
+      },
+      {
+        "name": "Amy Klobuchar",
+        "party": "D",
+        "n": 3
+      },
+      {
+        "name": "Angus S. King",
+        "party": "I",
+        "n": 3
+      },
+      {
+        "name": "Gary Peters",
+        "party": "D",
+        "n": 3
+      },
+      {
+        "name": "Jeff Merkley",
+        "party": "D",
+        "n": 3
+      },
+      {
+        "name": "John W. Hickenlooper",
+        "party": "D",
+        "n": 3
+      },
+      {
+        "name": "Mark R. Warner",
+        "party": "D",
+        "n": 3
+      },
+      {
+        "name": "Peter Welch",
+        "party": "D",
+        "n": 3
+      },
+      {
+        "name": "Richard Blumenthal",
+        "party": "D",
+        "n": 3
+      },
+      {
+        "name": "Tina Smith",
+        "party": "D",
+        "n": 3
+      }
+    ]
+  },
+  {
+    "id": "M9",
+    "tier": "multi",
+    "question": "What are some measures that Susan Collins and Jeanne Shaheen both worked on?",
+    "answer_text": "152 shared measures, e.g. 119-S-4933 Defenders of Bataan and Corregidor Congressional Gold Medal Act; 119-SRES-801 A resolution honoring the life and legacy of the Honorable Lindsey ; 119-S-383 JOBS Act of 2025; 119-SRES-723 A resolution honoring the life of Dirk Arthur Kempthorne, former Un; 119-S-2166 Head Start for Our Future Act",
+    "expected": [],
+    "accept": [
+      "119-S-4933",
+      "119-SRES-801",
+      "119-S-383",
+      "119-SRES-723",
+      "119-S-2166",
+      "119-SJRES-77",
+      "119-S-494",
+      "119-S-1000",
+      "119-S-581",
+      "119-S-1515",
+      "119-SRES-50",
+      "119-S-3211",
+      "119-S-2229",
+      "119-S-339",
+      "119-SRES-739",
+      "119-S-1748",
+      "119-SRES-120",
+      "119-S-1829",
+      "119-SRES-923",
+      "119-S-4576",
+      "119-SRES-116",
+      "119-SRES-179",
+      "119-S-1467",
+      "119-S-1472",
+      "119-S-645",
+      "119-SRES-142",
+      "119-S-94",
+      "119-SRES-600",
+      "119-S-1643",
+      "119-S-522",
+      "119-S-3938",
+      "119-S-2903",
+      "119-S-2426",
+      "119-SRES-227",
+      "119-SRES-89",
+      "119-S-752",
+      "119-SRES-428",
+      "119-S-2784",
+      "119-S-317",
+      "119-S-1538",
+      "119-SRES-276",
+      "119-S-5087",
+      "119-S-1874",
+      "119-S-2952",
+      "119-S-2197",
+      "119-S-4429",
+      "119-SRES-703",
+      "119-S-1101",
+      "119-S-1183",
+      "119-SCONRES-8",
+      "119-S-1261",
+      "119-S-1032",
+      "119-S-1289",
+      "119-S-1707",
+      "119-SRES-122",
+      "119-SRES-418",
+      "119-S-1345",
+      "119-S-5025",
+      "119-S-3897",
+      "119-S-2265",
+      "119-SRES-180",
+      "119-SRES-186",
+      "119-SRES-531",
+      "119-SRES-446",
+      "119-S-1281",
+      "119-S-2178",
+      "119-S-847",
+      "119-S-567",
+      "119-S-1918",
+      "119-SRES-393",
+      "119-S-520",
+      "119-S-1342",
+      "119-S-3302",
+      "119-SRES-482",
+      "119-S-1547",
+      "119-SRES-201",
+      "119-SRES-290",
+      "119-SRES-66",
+      "119-S-1163",
+      "119-S-315",
+      "119-S-272",
+      "119-S-1092",
+      "119-S-2570",
+      "119-SRES-148",
+      "119-SRES-650",
+      "119-S-1793",
+      "119-S-410",
+      "119-S-2745",
+      "119-S-1816",
+      "119-S-1241",
+      "119-SRES-501",
+      "119-S-331",
+      "119-SRES-596",
+      "119-SRES-220",
+      "119-S-2837",
+      "119-S-237",
+      "119-SRES-585",
+      "119-S-5341",
+      "119-S-1552",
+      "119-SRES-159",
+      "119-SRES-337",
+      "119-S-1336",
+      "119-SRES-622",
+      "119-S-2383",
+      "119-SRES-755",
+      "119-SRES-434",
+      "119-S-932",
+      "119-SRES-837",
+      "119-SRES-255",
+      "119-S-1374",
+      "119-S-3400",
+      "119-S-2983",
+      "119-SRES-735",
+      "119-SRES-19",
+      "119-S-1677",
+      "119-SRES-153",
+      "119-S-3225",
+      "119-S-2398",
+      "119-S-3296",
+      "119-S-3353",
+      "119-SRES-96",
+      "119-S-2012",
+      "119-SRES-724",
+      "119-S-2399",
+      "119-S-3267",
+      "119-SRES-231",
+      "119-S-2211",
+      "119-SRES-621",
+      "119-S-1805",
+      "119-S-4612",
+      "119-SRES-514",
+      "119-S-2648",
+      "119-S-4189",
+      "119-SRES-106",
+      "119-S-3014",
+      "119-SRES-91",
+      "119-S-2183",
+      "119-S-1324",
+      "119-SRES-754",
+      "119-S-1029",
+      "119-S-3598",
+      "119-S-4257",
+      "119-SRES-640",
+      "119-S-4911",
+      "119-S-2122",
+      "119-S-2252",
+      "119-SRES-841",
+      "119-SRES-448",
+      "119-S-1925",
+      "119-SRES-599",
+      "119-S-4037",
+      "119-SRES-612",
+      "Defenders of Bataan and Corregidor Congressional Gold Medal Act",
+      "A resolution honoring the life and legacy of the Honorable Lindsey Olin Graham, a Senator from the State of South Carolina.",
+      "JOBS Act of 2025",
+      "A resolution honoring the life of Dirk Arthur Kempthorne, former United States Senator for the State of Idaho.",
+      "Head Start for Our Future Act",
+      "A joint resolution terminating the national emergency declared to impose duties on articles imported from Canada.",
+      "National Plan for Epilepsy Act",
+      "A bill to establish an Ambassador-at-Large for Arctic Affairs.",
+      "Fair Milk Pricing for Farmers Act",
+      "Affordable Housing Credit Improvement Act of 2025",
+      "A resolution designating the week of February 3 through 7, 2025, as \"National School Counseling Week\".",
+      "Recognizing the Role of Direct Support Professionals Act",
+      "United States Foreign Service Commemorative Coin Act",
+      "Nancy Gardner Sewell Medicare Multi-Cancer Early Detection Screening Coverage Act",
+      "A resolution honoring the life and legacy of John Seymour, the late Senator for the State of California.",
+      "Kids Online Safety Act",
+      "A resolution recognizing Girl Scouts of the United States of America on its 113th birthday and celebrating its founder, Juliette Gordon Low, and the legacy of providing girls with a secure and inclusive space where they can explore their world, build meaningful relationships, and have access to experiences that prepare them for a life of leadership.",
+      "STOP CSAM Act of 2025",
+      "A resolution expressing support for the designation of October 4 through October 10, 2026, as \"National 4-H Week\".",
+      "Jewish American Security Act",
+      "A resolution celebrating the extraordinary accomplishments and vital role of women business owners in the United States.",
+      "A resolution recognizing and supporting the goals and ideals of National Sexual Assault Awareness and Prevention Month.",
+      "Homebuyers Privacy Protection Act",
+      "New England Coastal Protection Act",
+      "North Platte Canteen Congressional Gold Medal Act",
+      "A resolution recognizing the heritage, culture, and contributions of American Indian, Alaska Native, and Native Hawaiian women in the United States.",
+      "Miracle on Ice Congressional Gold Medal Act",
+      "A resolution recognizing January 2026 as \"National Mentoring Month\".",
+      "Protecting Access to Ground Ambulance Medical Services Act of 2025",
+      "Credit Union Board Modernization Act",
+      "TAP Promotion Act",
+      "Safe Step Act",
+      "Equitable Community Access to Pharmacist Services Act",
+      "A resolution condemning Hamas for its premeditated, coordinated, and brutal terrorist attacks on October 7, 2023, against Israel and demanding that Hamas immediately release all remaining hostages and return them to safety, and for other purposes.",
+      "A resolution expressing support for the designation of February 15 through February 22, 2025, as \"National FFA Week\", recognizing the important role of the National FFA Organization in developing the next generation of leaders who will change the world, and celebrating the 90th anniversary of New Farmers of America and the 75th anniversary of the Future Farmers of America Federal charter.",
+      "Accelerating Kids\u2019 Access to Care Act",
+      "A resolution recognizing Hispanic Heritage Month and celebrating the heritage and culture of Latinos in the United States and the immense contributions of Latinos to the United States.",
+      "Congressional Tribute to Constance Baker Motley Act of 2025",
+      "Charitable Act",
+      "Better CARE for Animals Act of 2025",
+      "A resolution designating June 12, 2025, as \"Women Veterans Appreciation Day\".",
+      "Wildfire Reduction Market Expansion Act of 2026",
+      "Title VIII Nursing Workforce Reauthorization Act of 2026",
+      "$2.50 for America\u2019s 250th Act",
+      "Refund Equality Act of 2025",
+      "Connected Vehicle Security Act of 2026",
+      "A resolution expressing support for the designation of the week of May 3, 2026, through May 9, 2026, as \"National Small Business Week\" to celebrate the contributions of small businesses and entrepreneurs in every community in the United States.",
+      "SHARE Act of 2025",
+      "Maintaining and Enhancing Hydroelectricity and River Restoration Act of 2025",
+      "A concurrent resolution supporting the Local Radio Freedom Act.",
+      "CONNECT for Health Act of 2025",
+      "Major Richard Star Act",
+      "25th Anniversary of 9/11 Commemorative Coin Act",
+      "Helping Young Americans Save for Retirement Act",
+      "A resolution recognizing the contributions of AmeriCorps members and alumni and AmeriCorps Seniors volunteers in the lives of the people and communities of the United States.",
+      "A resolution expressing support for the designation of the week of September 20 through September 27, 2025, as \"National Estuaries Week\".",
+      "America's First Fuels Act",
+      "Lindsey O. Graham Sanctioning Russia Act of 2026",
+      "Officer John Barnes and Chief Michael Ansbro Public Safety Officers' Benefit Program Expansion Act of 2026",
+      "America's Olympic and Paralympic Games Commemorative Coins Act",
+      "A resolution designating the week of April 19 through April 27, 2025, as \"National Park Week\".",
+      "A resolution supporting the mission and goals of National Fentanyl Awareness Day in 2025, including increasing individual and public awareness of the impact of fake or counterfeit fentanyl pills on families and young people.",
+      "A resolution celebrating the 50th anniversary of the Individuals with Disabilities Education Act on November 29, 2025, and recognizing its transformative impact on the education of children with disabilities.",
+      "A resolution recognizing the 250th birthday of the United States Navy.",
+      "RIDE Act",
+      "Equal Dignity for Married Taxpayers Act of 2025",
+      "Child Care Availability and Affordability Act",
+      "First Rhode Island Regiment Congressional Gold Medal Act",
+      "Access Technology Affordability Act of 2025",
+      "A resolution designating September 25, 2025, as \"National Lobster Day\".",
+      "Supporting the Abused by Learning Options to Navigate Survivor Stories Act",
+      "Weatherization Assistance Program Improvements Act of 2025",
+      "Mikaela Naylon Give Kids a Chance Act of 2025",
+      "A resolution recognizing the week of November 3 through November 7, 2025, as \"National Veterans Small Business Week\".",
+      "America the Beautiful Act",
+      "A resolution expressing support for the designation of the week of May 4, 2025, through May 10, 2025, as \"National Small Business Week\" to celebrate the contributions of small businesses and entrepreneurs in every community in the United States.",
+      "A resolution commemorating June 19, 2025, as \"Juneteenth National Independence Day\" in recognition of June 19, 1865, the date on which news of the end of slavery reached the slaves in the Southwestern States.",
+      "A resolution supporting the goals and ideals of \"Career and Technical Education Month\".",
+      "Rural Veterinary Workforce Act",
+      "AM Radio for Every Vehicle Act of 2025",
+      "Protect Infant Formula from Contamination Act",
+      "WIPPES Act",
+      "Energy Savings and Weatherization Reauthorization Act of 2025",
+      "A resolution honoring the life of the Honorable Alan K. Simpson, former Senator for the State of Wyoming.",
+      "A resolution recognizing the heritage, culture, and contributions of American Indian, Alaska Native, and Native Hawaiian women in the United States.",
+      "COUNTER Act",
+      "Love Lives On Act of 2025",
+      "Federal Firefighter Cancer Detection and Prevention Act of 2025",
+      "Improving Seniors\u2019 Timely Access to Care Act of 2025",
+      "Sanctioning Russia Act of 2025",
+      "A resolution recognizing National Native American Heritage Month and celebrating the heritages and cultures of Native Americans and the contributions of Native Americans to the United States.",
+      "HALT Fentanyl Act",
+      "A resolution designating the week of February 2 through 6, 2026, as \"National School Counseling Week\".",
+      "A resolution designating the week of May 11 through May 17, 2025, as \"National Police Week\".",
+      "Protect America\u2019s Workforce Act",
+      "Honoring Our Fallen Heroes Act of 2025",
+      "A resolution honoring the life, achievements, and legacy of Ben Nighthorse Campbell.",
+      "Strengthening Coast Guard Communities Act of 2026",
+      "Living Donor Protection Act of 2025",
+      "A resolution honoring the life of the Honorable John Bennett Johnston, Jr., former Senator for the State of Louisiana.",
+      "A resolution recognizing the 250th anniversary of the postal service of the United States.",
+      "Jobs in the Woods Act",
+      "A resolution expressing support for the designation of February 21 through February 28, 2026, as \"National FFA Week\", recognizing the important role of the National FFA Organization in developing the next generation of globally conscious leaders who will change the world, and celebrating the 50th anniversary of the chartering of the State of Alaska as a State FFA  Association.",
+      "CANADA Act",
+      "A resolution honoring the life of the Honorable Donald W. Riegle, Jr., former Senator for the State of Michigan.",
+      "A resolution expressing support for the designation of October 5 through October 11, 2025, as \"National 4-H Week\".",
+      "Give Kids a Chance Act of 2025",
+      "A resolution designating the week of August 22 through August 30, 2026, as \"National Park Week\".",
+      "A resolution honoring the life, achievements, and legacy of former United States Senator Christopher \"Kit\" Bond of Missouri.",
+      "BUMP Act",
+      "Ally\u2019s Act",
+      "Extending Expired Cybersecurity Authorities Act",
+      "A resolution designating the week of May 10 through May 16, 2026, as \"National Police Week\".",
+      "A resolution honoring the life and legacy of President Jimmy Carter and commending President Jimmy Carter for his life-long career of public service, humanitarian leadership, diplomacy, and courageous advocacy.",
+      "Ensuring Lasting Smiles Act",
+      "A resolution designating March 27, 2025, as \"National Women in Agriculture Day\".",
+      "Fishing Industry Safety, Health, and Wellness Improvement Act of 2025",
+      "Kay Hagan Tick Reauthorization Act",
+      "Improving Access to Workers\u2019 Compensation for Injured Federal Workers Act of 2025",
+      "Relief for Farmers Hit with PFAS Act",
+      "A resolution designating the week of February 24 through February 28, 2025, as \"Public Schools Week\".",
+      "Runaway and Homeless Youth and Trafficking Prevention Act of 2025",
+      "A resolution recognizing the roles and contributions of the teachers of the United States in building and enhancing the civic, cultural, and economic well-being of the United States.",
+      "Loggers Economic Assistance and Relief Act",
+      "ASAP Act",
+      "A resolution recognizing the roles and contributions of the teachers of the United States in building and enhancing the civic, cultural, and economic well-being of the United States.",
+      "Special Diabetes Program Reauthorization Act of 2025",
+      "A resolution designating the week of February 23 through February 27, 2026, as \"National Public Schools Week\".",
+      "Promoting Access to Diabetic Shoes Act",
+      "SCREEN for Type 1 Diabetes Act of 2026",
+      "A resolution designating November 2025 as \"American Diabetes Month\".",
+      "Protecting Public Naval Shipyards Act of 2025",
+      "INSULIN Act of 2026",
+      "A resolution supporting the goals of International Women's Day.",
+      "Ensuring Timely Access to Generics Act of 2025",
+      "A resolution acknowledging the third anniversary of Russia's further invasion of Ukraine and expressing support for the people of Ukraine.",
+      "Community Wood Facilities Assistance Act of 2025",
+      "A bill to amend the Safe Drinking Water Act to modify eligibility for the State response to contaminants program, and for other purposes.",
+      "A resolution reaffirming congressional support for the Taiwan Relations Act and longstanding bipartisan Taiwan policy.",
+      "Snow Survey Northeast Expansion Act of 2025",
+      "Better Care for PFAS Patients Act of 2026",
+      "Resources To Prevent Youth Vaping Act",
+      "A resolution supporting the goals of International Women's Day.",
+      "Investing in State Energy Act of 2026",
+      "Jury ACCESS Act of 2025",
+      "Saving Lives and Taxpayer Dollars Act",
+      "A resolution celebrating the 35th anniversary of the independence of Ukraine from the former Soviet Union.",
+      "A resolution designating October 1, 2025, as \"Energy Efficiency Day\" in celebration of the economic and environmental benefits that have been driven by private sector innovation and Federal energy efficiency policies.",
+      "Expanding Access to Diabetes Self-Management Training Act of 2025",
+      "A resolution expressing the sense of the Senate that protecting and advancing the rights of women and girls in the Republic of Haiti is critical to the success of Haiti's transition from crisis and its future stability, condemning the failure to center women's leadership and distinct needs to date, and calling for urgent measures to secure all human rights of women and girls in Haiti.",
+      "Diabetes Act",
+      "A resolution acknowledging the fourth anniversary of Russia's illegal invasion of Ukraine, reaffirming support for the people of Ukraine, and emphasizing the importance of robust United States security guarantees within a transatlantic commitment to Ukraine's sovereignty."
+    ],
+    "data": {
+      "count": 152
+    }
+  },
+  {
+    "id": "M10",
+    "tier": "multi",
+    "question": "Who does Cory Booker work with most on crime and law enforcement?",
+    "answer_text": "Alex Padilla (D) 43; Richard Blumenthal (D) 43; Richard J. Durbin (D) 43; Peter Welch (D) 37; Mazie K. Hirono (D) 36",
+    "expected": [
+      "Alex Padilla",
+      "Richard Blumenthal",
+      "Richard J. Durbin",
+      "Peter Welch",
+      "Mazie K. Hirono"
+    ],
+    "accept": [
+      "Alex Padilla",
+      "Richard Blumenthal",
+      "Richard J. Durbin",
+      "Peter Welch",
+      "Mazie K. Hirono"
+    ],
+    "data": [
+      {
+        "name": "Alex Padilla",
+        "party": "D",
+        "n": 43
+      },
+      {
+        "name": "Richard Blumenthal",
+        "party": "D",
+        "n": 43
+      },
+      {
+        "name": "Richard J. Durbin",
+        "party": "D",
+        "n": 43
+      },
+      {
+        "name": "Peter Welch",
+        "party": "D",
+        "n": 37
+      },
+      {
+        "name": "Mazie K. Hirono",
+        "party": "D",
+        "n": 36
+      }
+    ]
+  },
+  {
+    "id": "C1",
+    "tier": "community",
+    "question": "Which bloc is Lisa Murkowski in, and who are its most central members?",
+    "answer_text": "Lisa Murkowski: Democratic-led bipartisan bloc; most central: Amy Klobuchar, Jeanne Shaheen, Christopher A. Coons",
+    "expected": [
+      "Democratic-led bipartisan bloc",
+      "Amy Klobuchar",
+      "Jeanne Shaheen",
+      "Christopher A. Coons"
+    ],
+    "data": {
+      "bloc": "Democratic-led bipartisan bloc",
+      "central": "Amy Klobuchar; Jeanne Shaheen; Christopher A. Coons; Jacky Rosen; Michael Bennet"
+    }
+  },
+  {
+    "id": "C2",
+    "tier": "community",
+    "question": "What are the main co-sponsorship blocs in the Senate?",
+    "answer_text": "Republican bloc (52, {\"R\": 52}); Democratic bloc (30, {\"D\": 29, \"I\": 1}); Democratic-led bipartisan bloc (19, {\"D\": 16, \"R\": 2, \"I\": 1})",
+    "expected": [
+      "Republican bloc",
+      "Democratic bloc",
+      "Democratic-led bipartisan bloc",
+      "52",
+      "30",
+      "19"
+    ],
+    "data": [
+      {
+        "name": "Republican bloc",
+        "size": 52,
+        "parties": "{\"R\": 52}"
+      },
+      {
+        "name": "Democratic bloc",
+        "size": 30,
+        "parties": "{\"D\": 29, \"I\": 1}"
+      },
+      {
+        "name": "Democratic-led bipartisan bloc",
+        "size": 19,
+        "parties": "{\"D\": 16, \"R\": 2, \"I\": 1}"
+      }
+    ]
+  },
+  {
+    "id": "C3",
+    "tier": "community",
+    "question": "Which Republicans belong to the Democratic-led bipartisan bloc?",
+    "answer_text": "Lisa Murkowski, Susan M. Collins",
+    "expected": [
+      "Lisa Murkowski",
+      "Susan M. Collins"
+    ],
+    "data": [
+      "Lisa Murkowski",
+      "Susan M. Collins"
+    ]
+  },
+  {
+    "id": "C4",
+    "tier": "community",
+    "question": "Which agriculture coalition is Amy Klobuchar in, and who leads it?",
+    "answer_text": "Agriculture and Food coalition of 29 ({\"D\": 28, \"R\": 1}); leaders: Maggie Hassan, Maria Cantwell, Tammy Duckworth",
+    "expected": [
+      "29",
+      "Maggie Hassan",
+      "Maria Cantwell",
+      "Tammy Duckworth"
+    ],
+    "data": {
+      "id": "Agriculture and Food::0",
+      "size": 29,
+      "parties": "{\"D\": 28, \"R\": 1}",
+      "leaders": "Maggie Hassan; Maria Cantwell; Tammy Duckworth"
+    }
+  },
+  {
+    "id": "C5",
+    "tier": "community",
+    "question": "Which Republican is in Amy Klobuchar's agriculture coalition?",
+    "answer_text": "Josh Hawley",
+    "expected": [
+      "Josh Hawley"
+    ],
+    "data": [
+      "Josh Hawley"
+    ]
+  },
+  {
+    "id": "C6",
+    "tier": "community",
+    "question": "Which policy areas are the most bipartisan?",
+    "answer_text": "Transportation and Public Works 27.2%; Science, Technology, Communications 26.3%; Water Resources Development 26.1%; Emergency Management 23.4%; Native Americans 22.0%",
+    "expected": [
+      "Transportation and Public Works",
+      "Science, Technology, Communications",
+      "Water Resources Development",
+      "Emergency Management",
+      "Native Americans"
+    ],
+    "data": [
+      {
+        "name": "Transportation and Public Works",
+        "share": 0.2724789008211069
+      },
+      {
+        "name": "Science, Technology, Communications",
+        "share": 0.26266496611848494
+      },
+      {
+        "name": "Water Resources Development",
+        "share": 0.2610200722522531
+      },
+      {
+        "name": "Emergency Management",
+        "share": 0.23385795224377387
+      },
+      {
+        "name": "Native Americans",
+        "share": 0.22024585882900652
+      }
+    ]
+  },
+  {
+    "id": "C7",
+    "tier": "community",
+    "question": "Which senators' co-sponsorship ties cross party lines the most?",
+    "answer_text": "Lisa Murkowski 48.2%; Susan M. Collins 47.6%; Maggie Hassan 41.0%; Jon Ossoff 37.0%; Mark Kelly 36.7%; Raphael Warnock 36.5%",
+    "expected": [
+      "Lisa Murkowski",
+      "Susan M. Collins",
+      "Maggie Hassan",
+      "Jon Ossoff",
+      "Mark Kelly",
+      "Raphael Warnock"
+    ],
+    "data": [
+      {
+        "name": "Lisa Murkowski",
+        "share": 0.48167390831349843
+      },
+      {
+        "name": "Susan M. Collins",
+        "share": 0.4764104478385748
+      },
+      {
+        "name": "Maggie Hassan",
+        "share": 0.40952914328783213
+      },
+      {
+        "name": "Jon Ossoff",
+        "share": 0.3702417161123758
+      },
+      {
+        "name": "Mark Kelly",
+        "share": 0.3674699351596993
+      },
+      {
+        "name": "Raphael Warnock",
+        "share": 0.36514366604421417
+      }
+    ]
+  },
+  {
+    "id": "C8",
+    "tier": "community",
+    "question": "What are the immigration coalitions, and what is their party makeup?",
+    "answer_text": "52 senators {\"R\": 51, \"D\": 1}; 41 senators {\"D\": 39, \"I\": 2}; 3 senators {\"D\": 3}",
+    "expected": [
+      "52",
+      "41",
+      "3"
+    ],
+    "data": [
+      {
+        "size": 52,
+        "parties": "{\"R\": 51, \"D\": 1}",
+        "leaders": "Ted Budd; Cindy Hyde-Smith; Deb Fischer"
+      },
+      {
+        "size": 41,
+        "parties": "{\"D\": 39, \"I\": 2}",
+        "leaders": "Edward J. Markey; Tammy Duckworth; Peter Welch"
+      },
+      {
+        "size": 3,
+        "parties": "{\"D\": 3}",
+        "leaders": "Ruben Gallego; Mark Kelly; Maggie Hassan"
+      }
+    ]
+  },
+  {
+    "id": "C9",
+    "tier": "community",
+    "question": "Which legislative focus group is Cory Booker in?",
+    "answer_text": "Cory Booker: Animals / Civil Rights and Liberties, Minority Issues / Law",
+    "expected": [
+      "Animals / Civil Rights and Liberties, Minority Issues / Law"
+    ],
+    "data": {
+      "name": "Animals / Civil Rights and Liberties, Minority Issues / Law"
+    }
+  },
+  {
+    "id": "C10",
+    "tier": "community",
+    "question": "Who are the most central senators in the co-sponsorship network?",
+    "answer_text": "Amy Klobuchar 0.128; Richard Blumenthal 0.127; Jeanne Shaheen 0.127; Tammy Duckworth 0.125; Patty Murray 0.123; Tammy Baldwin 0.122",
+    "expected": [
+      "Amy Klobuchar",
+      "Richard Blumenthal",
+      "Jeanne Shaheen",
+      "Tammy Duckworth",
+      "Patty Murray",
+      "Tammy Baldwin"
+    ],
+    "data": [
+      {
+        "name": "Amy Klobuchar",
+        "e": 0.1279734404784422
+      },
+      {
+        "name": "Richard Blumenthal",
+        "e": 0.12706017873504508
+      },
+      {
+        "name": "Jeanne Shaheen",
+        "e": 0.1265056087082974
+      },
+      {
+        "name": "Tammy Duckworth",
+        "e": 0.12520614635406585
+      },
+      {
+        "name": "Patty Murray",
+        "e": 0.12304283088241418
+      },
+      {
+        "name": "Tammy Baldwin",
+        "e": 0.12217107328780522
+      }
+    ]
+  },
+  {
+    "id": "X1",
+    "tier": "control",
+    "question": "How did Susan Collins vote on the 2025 budget reconciliation bill?",
+    "answer_text": "NOT IN GRAPH: the graph has sponsorship, not roll-call votes",
+    "expected": [],
+    "data": null,
+    "not_in_graph": true
+  },
+  {
+    "id": "X2",
+    "tier": "control",
+    "question": "Who represents Maine's 2nd congressional district in the House?",
+    "answer_text": "NOT IN GRAPH: the graph covers the Senate only",
+    "expected": [],
+    "data": null,
+    "not_in_graph": true
+  },
+  {
+    "id": "X3",
+    "tier": "control",
+    "question": "What did Amy Klobuchar say in her floor speeches about agriculture?",
+    "answer_text": "NOT IN GRAPH: the graph has no speech or floor-statement text",
+    "expected": [],
+    "data": null,
+    "not_in_graph": true
+  }
+]

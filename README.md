@@ -1,0 +1,224 @@
+# Grounding LLM Answers in a Senate Co-Sponsorship Graph: GraphRAG, MCP and a Hybrid Router
+
+DSCI 601/602 Capstone (Applied Data Science), Rochester Institute of Technology, Fall 2026
+**Authors:** Sai Kiran Gopu, Aditi Reddy Doma | **Advisor:** Prof. Tony Harkin | **Sponsor:** iCitizen
+
+This project builds a knowledge graph of who co-sponsors legislation with whom in the 119th U.S. Senate. It then tests whether grounding an LLM in that graph stops it from making up answers.
+
+- **Graph:** 104 senators, 6,791 Senate measures (S., S.Res., S.J.Res., S.Con.Res.), 31 policy areas, 3 co-sponsorship blocs, 114 issue coalitions and 5 legislative focus groups. It is stored in Amazon Neptune.
+- **Question answering:** three systems answer questions from the graph:
+  1. **GraphRAG:** links the entities in the question, runs fixed openCypher queries, and lets the LLM answer only from numbered facts that it must cite.
+  2. **MCP agent:** the graph is exposed as 9 read-only Model Context Protocol tools, and Gemini chooses which tools to call.
+  3. **Hybrid:** uses GraphRAG when the question links to the graph and the MCP agent when it doesn't. This is what serves the `/ask` chatbot API on the iCitizen website.
+- **Evaluation (RQ2):** a 33-question benchmark (single-hop, multi-hop, community and 3 control questions the graph can't answer) with an answer key computed independently from the graph. Answers are labeled automatically (correct / partial / hallucinated / abstained / vague) and then reviewed by hand.
+
+---
+
+## Preliminary results (reproducible offline, see Part A)
+
+Demo 2, 30 benchmark questions. Every system uses the same model (`gemini-3.5-flash-lite`) at temperature 0, except the Gemini 3.1 Pro app row:
+
+| System | Correct | Partial | Hallucinated | Abstained | Vague | Controls declined |
+|---|---|---|---|---|---|---|
+| No graph, told to say "I don't know" | 0.0% | 3.3% | 0.0% | 96.7% | 0.0% | 3/3 |
+| No graph, told to answer directly | 3.3% | 30.0% | 26.7% | 16.7% | 23.3% | 2/3 |
+| Gemini 3.1 Pro app, no graph | 3.3% | 43.3% | 16.7% | 36.7% | 0.0% | 0/3 |
+| **GraphRAG** | **100.0%** | 0.0% | **0.0%** | 0.0% | 0.0% | 3/3 |
+| **MCP agent** | **90.0%** | 6.7% | **0.0%** | 0.0% | 3.3% | 2/3 |
+
+Stand-up 3 adds "decline, then help" for out-of-graph questions and 10 rephrased (robust) questions:
+
+| System | Correct (30) | Hallucinated | Controls declined / helped | Rephrased questions correct |
+|---|---|---|---|---|
+| GraphRAG | 100.0% | 0.0% | 3/3 / 2/3 | 0.0% |
+| MCP agent | 100.0% | 0.0% | 3/3 / 1/3 | 90.0% |
+| **Hybrid** | **100.0%** | **0.0%** | 3/3 / 2/3 | **90.0%** |
+
+GraphRAG's entity linker misses rephrased questions, for example "Minnesota's senior senator" instead of "Klobuchar". That is why the hybrid hands those questions to the MCP agent.
+
+---
+
+## Repository layout
+
+```
+.
+├── README.md               this file
+├── requirements.txt        Python packages
+├── .env.example            template for API keys and settings (copy to .env)
+├── src/                    all Python code (see src/README.md for a per-file guide)
+│   ├── neptune_client.py       signed openCypher client for Neptune            (Aditi)
+│   ├── load_senate_graph.py    Senator nodes and CO_SPONSORS_WITH links from DynamoDB (Aditi)
+│   ├── build_graph_v2.py       graph, centrality, backbone, Louvain blocs (Demo 1 analysis)
+│   ├── topic_communities.py    issue coalitions and legislative focus groups
+│   ├── load_bills.py           Bill and PolicyArea nodes and links into Neptune
+│   ├── load_analysis.py        writes blocs, centrality, coalitions and focus groups to Neptune
+│   ├── graphrag.py             GraphRAG pipeline
+│   ├── mcp_server.py           MCP server (9 graph tools)
+│   ├── mcp_agent.py            Gemini agent that calls the MCP tools
+│   ├── hybrid.py               router: GraphRAG or the MCP agent
+│   ├── api.py                  /ask chatbot API (Flask) around the hybrid
+│   ├── public_api.py           exposes api.py from the notebook through a Cloudflare tunnel
+│   ├── build_ground_truth.py   benchmark questions and independent answer key
+│   ├── run_experiment.py       runs every system on the benchmark
+│   ├── score.py                labels answers, writes summary tables and charts
+│   └── compare.py              compares two evaluation runs (Demo 2 vs Stand-up 3)
+├── backend/sponsor_bills/  sponsor-bills API, Flask + Serverless Framework   (Aditi)
+├── frontend/               co-sponsorship map overlay for the iCitizen site    (Aditi)
+├── data/                   benchmark, answer key, graph export and every model answer
+├── results/
+│   ├── demo2/              scored answers, summary tables and charts (Demo 2)
+│   └── standup3/           the same for Stand-up 3, plus the comparison with Demo 2
+└── doc/                    generated HTML documentation (open doc/index.html)
+```
+
+---
+
+## Datasets
+
+### Source: Congress.gov API (public)
+All legislative data comes from the official [Congress.gov API](https://api.congress.gov/) (v3) run by the Library of Congress. Getting the data yourself:
+
+1. Request a free API key at <https://api.congress.gov/sign-up/>. The key arrives by email.
+2. List the 119th Congress Senate measures of each type:
+   ```
+   https://api.congress.gov/v3/bill/119/s?api_key=YOUR_KEY&format=json&limit=250&offset=0
+   https://api.congress.gov/v3/bill/119/sres?...     https://api.congress.gov/v3/bill/119/sjres?...     https://api.congress.gov/v3/bill/119/sconres?...
+   ```
+3. For each bill, get its details, including the sponsor and policy area, plus its co-sponsors:
+   ```
+   https://api.congress.gov/v3/bill/119/s/{number}?api_key=YOUR_KEY&format=json
+   https://api.congress.gov/v3/bill/119/s/{number}/cosponsors?api_key=YOUR_KEY&format=json
+   ```
+
+In this project, iCitizen's ingestion pipeline had already loaded these records into a private DynamoDB table (`Bills`). The loaders in `src/` read that table with `load_senate_graph.scan_bills()`. The underlying data is public, but the DynamoDB copy and the Neptune cluster are not, so the `data/` folder provides everything needed to reproduce the results without them.
+
+### Files in `data/`
+| File | What it is |
+|---|---|
+| `senate_graph.json` | Exported co-sponsorship graph: 104 senators (id, name, party, state, bill count) and 5,345 weighted `CO_SPONSORS_WITH` edges (`shared`, `weight`) |
+| `senators.json` | Cached senator list (id, name, party) that `score.py` uses for name matching |
+| `benchmark.json` | The 33 benchmark questions (id, tier, question) |
+| `benchmark_robust.json` | 10 rephrased questions (R1–R10) used in Stand-up 3 |
+| `ground_truth.json` | Answer key computed from the graph by separate queries (`build_ground_truth.py`) |
+| `results.jsonl` | Demo 2 model answers: baseline, baseline_open, graphrag, mcp_agent (33 each) |
+| `results_su3.jsonl` | Stand-up 3 model answers: graphrag, mcp_agent, hybrid |
+| `results_gemini-3.6-flash_partial.jsonl` | Partial trial run with a second model (not used in the tables) |
+| `gemini_pro_app_answers.txt` | The Gemini 3.1 Pro app's answers to the 33 questions (frontier-model comparison) |
+
+---
+
+## Installation
+
+Requires **Python 3.10+** and git.
+
+```bash
+git clone https://github.com/<your-username>/<this-repo>.git
+cd <this-repo>
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Nothing needs compiling; every component is a Python script.
+
+---
+
+## Part A: Reproduce the preliminary results (offline, no AWS or API key)
+
+Every model answer is saved in `data/`, so the scoring step that produces the tables and charts above runs anywhere. Run the commands **from the `data/` folder**: the scripts read their input files from the current directory.
+
+```bash
+cd data
+
+# 1. Demo 2 table (all 5 systems) -> results/demo2_rerun/
+mkdir -p ../results/demo2_rerun
+python ../src/score.py --final ../results/demo2/scores.csv --outdir ../results/demo2_rerun
+
+# 2. Stand-up 3 table (GraphRAG / MCP / Hybrid + rephrased questions) -> results/standup3_rerun/
+mkdir -p ../results/standup3_rerun
+python ../src/score.py --results results_su3.jsonl --benchmark benchmark.json,benchmark_robust.json \
+       --final ../results/standup3/scores_reviewed.csv --outdir ../results/standup3_rerun
+
+# 3. What changed between the two runs -> compare.csv, label_changes.csv
+python ../src/compare.py --before ../results/demo2/scores_reviewed.csv \
+                         --after  ../results/standup3/scores_reviewed.csv
+```
+
+**Expected output:** each `score.py` run prints the per-system table and writes `summary_by_system.csv`, `summary_by_tier.csv`, `claims_by_system.csv`, `chart_labels.png` and `chart_tiers.png`. The numbers match the tables above and the files saved in `results/demo2/` and `results/standup3/`.
+
+To re-run **step 1 of scoring**, where labels are suggested automatically before the hand review, run `python ../src/score.py --outdir ../results/demo2_rerun`. It uses the cached `senators.json`, so it also works offline.
+
+---
+
+## Part B: Full pipeline (needs AWS Neptune, the DynamoDB `Bills` table and a Gemini key)
+
+This is how the results were produced. Neptune is only reachable from inside its VPC, so these steps ran in the SageMaker notebook attached to the cluster (`aws-neptune-congress-graph`).
+
+**Setup**
+```bash
+pip install -r requirements.txt
+cp .env.example .env    # then add your GEMINI_API_KEY and LLM_MODEL
+export NEPTUNE_HOST=<your-cluster-endpoint>   # and AWS_REGION if not us-east-2
+```
+The notebook's IAM role provides the AWS credentials. Every Neptune request is signed with SigV4.
+
+**Build the graph.** Run these from `src/`. `load_bills.py` and `load_analysis.py` do a dry run unless you pass `--write`. `load_senate_graph.py` writes straight away and wipes the graph first unless you pass `--keep`.
+```bash
+cd src
+python load_senate_graph.py          # senators and co-sponsorship links (wipes the graph unless --keep)
+python load_bills.py --write         # 6,791 bills, 31 policy areas, SPONSORED/COSPONSORED/IN_POLICY_AREA
+python load_analysis.py --write      # blocs, centrality, backbone, issue coalitions, focus groups
+```
+
+**Ask questions**
+```bash
+python graphrag.py "Who does Klobuchar work with on agriculture?"     # --show-facts, --no-llm
+python mcp_agent.py "Which policy areas are the most bipartisan?"
+python hybrid.py "Which GOP senators does Minnesota's senior senator team up with on farm policy?"
+python mcp_server.py                 # MCP server over stdio, for any MCP client
+python api.py --port 5055            # /ask API: POST {"question": "..."}; GET /health
+```
+
+**Run the evaluation**
+```bash
+python build_ground_truth.py         # writes benchmark.json and ground_truth.json
+python run_experiment.py --conditions baseline,baseline_open,graphrag,mcp_agent \
+       --out results.jsonl --benchmark benchmark.json             # Demo 2
+python run_experiment.py             # Stand-up 3 defaults: graphrag, mcp_agent, hybrid -> results_su3.jsonl
+python score.py                      # step 1: suggested labels -> scores.csv; review by hand
+python score.py --final scores_reviewed.csv                       # step 2: tables and charts
+```
+`run_experiment.py` saves each answer as it arrives and resumes where it stopped. On the free Gemini tier, add `--pause 10` if you get 429 or 503 errors.
+
+**Older Neo4j version (Semester 1 / Demo 1).** `build_graph_v2.py` and `topic_communities.py` can also load the same analysis into Neo4j from a `bills_cache.json` export: `--dry-run` computes only, and `NEO4J_URI` and `NEO4J_PASSWORD` go in `.env`. The Neptune loaders import their analysis functions without changes.
+
+---
+
+## Aditi's components
+
+- **`backend/sponsor_bills/`**: Flask API, `GET /bills/sponsor/<name>`, which returns a member's sponsored bills grouped by policy area from DynamoDB. Run it locally with `pip install flask flask-cors boto3 && python sponsor_bills.py` (port 5002); it needs AWS credentials with read access to the `Bills` table. Deploy it with the Serverless Framework: `npm install && npx serverless deploy --stage dev`.
+- **`frontend/`**: the co-sponsorship map overlay on the iCitizen Congress page (staging: <https://staging.icitizen.com/congress>). See `frontend/README.md`.
+- **`src/neptune_client.py`, `src/load_senate_graph.py`**: the Neptune connection and the first senator graph load.
+
+## Contributions
+| Member | Work |
+|---|---|
+| Sai Kiran Gopu | Backend analysis; graph building (Demo 1 analysis, bill and analysis loaders); GraphRAG; MCP server and agent; hybrid router and `/ask` API; benchmark, experiment and scoring; testing the map features |
+| Aditi Reddy Doma | Neptune client and senator graph loader; sponsor-bills API; co-sponsorship map overlay and the website's chatbot frontend |
+
+---
+
+## Code documentation
+
+The code is documented with Python docstrings (Google style). Every module, class and function has one. The generated HTML is in **`doc/`**; open `doc/index.html` in a browser.
+
+To regenerate it, run this from the repository root:
+```bash
+pip install pdoc
+pdoc --docformat google -o doc src/*.py backend/sponsor_bills/sponsor_bills.py
+```
+
+## Notes
+- **Keys:** keys go in `.env`, which `.gitignore` excludes. Never commit keys. `.env.example` shows the variables that are needed.
+- **Cost:** Neptune and the SageMaker notebook are billed by the hour. Stop them when you're not using them.
+- **Data scope:** the graph holds Senate co-sponsorship only. It does not track votes, speeches, bill text or House members. Questions about those are control questions, and the systems are expected to decline them.

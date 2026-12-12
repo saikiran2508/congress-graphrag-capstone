@@ -1,0 +1,6 @@
+system,specific_claims,supported,unsupported,supported_%
+gemini-3.5-flash-lite / baseline,2,1,1,50.0
+gemini-3.5-flash-lite / baseline_open,46,16,30,34.8
+"gemini-3.1-pro (app, no graph)",70,23,47,32.9
+gemini-3.5-flash-lite / graphrag,116,116,0,100.0
+gemini-3.5-flash-lite / mcp_agent,112,107,5,95.5

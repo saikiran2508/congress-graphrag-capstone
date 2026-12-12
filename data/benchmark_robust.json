@@ -1,0 +1,82 @@
+[
+  {
+    "id": "R1",
+    "tier": "robust",
+    "paraphrase_of": "M1",
+    "subject": ["Amy Klobuchar"],
+    "breaks": "state reference for the senator (topic still links)",
+    "question": "Which GOP senators does Minnesota's senior senator team up with most on farm policy?"
+  },
+  {
+    "id": "R2",
+    "tier": "robust",
+    "paraphrase_of": "M2",
+    "subject": ["Susan Collins"],
+    "breaks": "misspelled senator name",
+    "question": "Who works most with Susan Colins on healthcare?"
+  },
+  {
+    "id": "R3",
+    "tier": "robust",
+    "paraphrase_of": "M8",
+    "subject": ["Chuck Grassley"],
+    "breaks": "topic synonym (revenue policy = Taxation)",
+    "question": "Who are Chuck Grassley's top partners across the aisle on revenue policy?"
+  },
+  {
+    "id": "R4",
+    "tier": "robust",
+    "paraphrase_of": "S5",
+    "subject": [],
+    "breaks": "bill named by title instead of number (S. 3267)",
+    "question": "How many co-sponsors does the ASAP Act have?"
+  },
+  {
+    "id": "R5",
+    "tier": "robust",
+    "paraphrase_of": "S9",
+    "subject": ["Susan Collins", "Lisa Murkowski"],
+    "breaks": "two state references, nothing links",
+    "question": "How many measures have Maine's senior senator and Alaska's senior senator co-sponsored together?"
+  },
+  {
+    "id": "R6",
+    "tier": "robust",
+    "paraphrase_of": "M6",
+    "subject": ["Joni Ernst"],
+    "breaks": "topic word that is not a keyword (farming)",
+    "question": "Who does Senator Ernst partner with most on farming?"
+  },
+  {
+    "id": "R7",
+    "tier": "robust",
+    "paraphrase_of": "M10",
+    "subject": ["Cory Booker"],
+    "breaks": "bare last name on the common-word list + topic word that is not a keyword (policing)",
+    "question": "Who does Booker team up with most on policing?"
+  },
+  {
+    "id": "R8",
+    "tier": "robust",
+    "paraphrase_of": "M4",
+    "subject": ["John Cornyn"],
+    "breaks": "state reference for the senator (topic still links)",
+    "question": "Who does Texas' senior senator work with most on the border?"
+  },
+  {
+    "id": "R9",
+    "tier": "robust",
+    "paraphrase_of": "M7",
+    "subject": ["Tim Kaine"],
+    "breaks": "topic synonym without on/about (schooling = Education)",
+    "question": "Who does Tim Kaine co-sponsor schooling bills with most often?"
+  },
+  {
+    "id": "R10",
+    "tier": "robust",
+    "paraphrase_of": "C1",
+    "subject": ["Lisa Murkowski"],
+    "breaks": "state reference for the senator (the 'bloc' intent links)",
+    "question": "Which bloc is Alaska's senior senator in, and who are its most central members?"
+  }
+]

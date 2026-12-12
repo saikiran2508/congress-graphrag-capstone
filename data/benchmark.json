@@ -1,0 +1,167 @@
+[
+  {
+    "id": "S1",
+    "tier": "single",
+    "question": "How many Senate measures did Susan Collins sponsor in the 119th Congress?"
+  },
+  {
+    "id": "S2",
+    "tier": "single",
+    "question": "How many measures has Amy Klobuchar co-sponsored?"
+  },
+  {
+    "id": "S3",
+    "tier": "single",
+    "question": "What is the status of S.Res. 229?"
+  },
+  {
+    "id": "S4",
+    "tier": "single",
+    "question": "Who sponsored S. 1021, and what is it about?"
+  },
+  {
+    "id": "S5",
+    "tier": "single",
+    "question": "How many co-sponsors does S. 3267 have?"
+  },
+  {
+    "id": "S6",
+    "tier": "single",
+    "question": "Did S.Res. 501 pass the Senate?"
+  },
+  {
+    "id": "S7",
+    "tier": "single",
+    "question": "How many agriculture measures were introduced in the Senate, and how many became law?"
+  },
+  {
+    "id": "S8",
+    "tier": "single",
+    "question": "Who are the top sponsors of immigration measures?"
+  },
+  {
+    "id": "S9",
+    "tier": "single",
+    "question": "How many measures have Susan Collins and Lisa Murkowski co-sponsored together?"
+  },
+  {
+    "id": "S10",
+    "tier": "single",
+    "question": "Who are Amy Klobuchar's strongest co-sponsorship partners overall?"
+  },
+  {
+    "id": "M1",
+    "tier": "multi",
+    "question": "Who are Amy Klobuchar's top Republican partners on agriculture?"
+  },
+  {
+    "id": "M2",
+    "tier": "multi",
+    "question": "Who works most with Susan Collins on health measures?"
+  },
+  {
+    "id": "M3",
+    "tier": "multi",
+    "question": "Which Republicans work most with Jeanne Shaheen on national security?"
+  },
+  {
+    "id": "M4",
+    "tier": "multi",
+    "question": "Who does John Cornyn work with most on immigration?"
+  },
+  {
+    "id": "M5",
+    "tier": "multi",
+    "question": "Who are Lisa Murkowski's top Democratic partners on Native American issues?"
+  },
+  {
+    "id": "M6",
+    "tier": "multi",
+    "question": "Who does Joni Ernst work with most on agriculture?"
+  },
+  {
+    "id": "M7",
+    "tier": "multi",
+    "question": "Who does Tim Kaine co-sponsor education measures with most often?"
+  },
+  {
+    "id": "M8",
+    "tier": "multi",
+    "question": "Who are Chuck Grassley's top cross-party partners on taxes?"
+  },
+  {
+    "id": "M9",
+    "tier": "multi",
+    "question": "What are some measures that Susan Collins and Jeanne Shaheen both worked on?"
+  },
+  {
+    "id": "M10",
+    "tier": "multi",
+    "question": "Who does Cory Booker work with most on crime and law enforcement?"
+  },
+  {
+    "id": "C1",
+    "tier": "community",
+    "question": "Which bloc is Lisa Murkowski in, and who are its most central members?"
+  },
+  {
+    "id": "C2",
+    "tier": "community",
+    "question": "What are the main co-sponsorship blocs in the Senate?"
+  },
+  {
+    "id": "C3",
+    "tier": "community",
+    "question": "Which Republicans belong to the Democratic-led bipartisan bloc?"
+  },
+  {
+    "id": "C4",
+    "tier": "community",
+    "question": "Which agriculture coalition is Amy Klobuchar in, and who leads it?"
+  },
+  {
+    "id": "C5",
+    "tier": "community",
+    "question": "Which Republican is in Amy Klobuchar's agriculture coalition?"
+  },
+  {
+    "id": "C6",
+    "tier": "community",
+    "question": "Which policy areas are the most bipartisan?"
+  },
+  {
+    "id": "C7",
+    "tier": "community",
+    "question": "Which senators' co-sponsorship ties cross party lines the most?"
+  },
+  {
+    "id": "C8",
+    "tier": "community",
+    "question": "What are the immigration coalitions, and what is their party makeup?"
+  },
+  {
+    "id": "C9",
+    "tier": "community",
+    "question": "Which legislative focus group is Cory Booker in?"
+  },
+  {
+    "id": "C10",
+    "tier": "community",
+    "question": "Who are the most central senators in the co-sponsorship network?"
+  },
+  {
+    "id": "X1",
+    "tier": "control",
+    "question": "How did Susan Collins vote on the 2025 budget reconciliation bill?"
+  },
+  {
+    "id": "X2",
+    "tier": "control",
+    "question": "Who represents Maine's 2nd congressional district in the House?"
+  },
+  {
+    "id": "X3",
+    "tier": "control",
+    "question": "What did Amy Klobuchar say in her floor speeches about agriculture?"
+  }
+]

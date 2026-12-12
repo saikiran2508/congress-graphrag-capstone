@@ -1,0 +1,4 @@
+system,questions,correct_%,partial_%,hallucinated_%,abstained_%,vague_%,answers_with_unsupported_claim_%,answered,hallucination_rate_among_answered_%,controls_declined,controls_helped,robust_questions,robust_correct_%,cited_answers_%,citation_repairs,help_repairs,avg_model_calls,avg_seconds
+gemini-3.5-flash-lite / graphrag,30,100.0,0.0,0.0,0.0,0.0,3.3,30,3.3,3/3,2/3,10,0.0,100.0,0,1,1.0,1.6
+gemini-3.5-flash-lite / mcp_agent,30,100.0,0.0,0.0,0.0,0.0,6.7,30,6.7,3/3,1/3,10,90.0,100.0,8,0,2.2,2.6
+gemini-3.5-flash-lite / hybrid,30,100.0,0.0,0.0,0.0,0.0,3.3,30,3.3,3/3,2/3,10,90.0,100.0,4,0,1.5,2.2

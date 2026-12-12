@@ -1,0 +1,32 @@
+service: sponsor-bills-api
+
+provider:
+  name: aws
+  runtime: python3.12
+  region: us-east-2
+  stage: ${opt:stage, 'dev'}
+  environment:
+    PYTHONPATH: /var/task
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:GetItem
+            - dynamodb:Query
+            - dynamodb:Scan
+            - dynamodb:BatchGetItem
+          Resource:
+            - arn:aws:dynamodb:us-east-2:${aws:accountId}:table/Bills
+            - arn:aws:dynamodb:us-east-2:${aws:accountId}:table/Bills/index/*
+
+functions:
+  app:
+    handler: func/sponsor_bills.handler
+    events:
+      - http:
+          path: /bills/sponsor/{sponsor_name}
+          method: GET
+          cors: true
+    timeout: 29
+    memorySize: 1024

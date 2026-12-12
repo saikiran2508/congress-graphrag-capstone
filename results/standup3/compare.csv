@@ -1,0 +1,52 @@
+system,metric,Demo 2,Stand-up 3,change
+baseline,correct % (30 questions),0.0,,
+baseline,partial % (30 questions),3.3,,
+baseline,hallucinated % (30 questions),0.0,,
+baseline,abstained % (30 questions),96.7,,
+baseline,vague % (30 questions),0.0,,
+baseline,controls declined,3/3,,
+baseline,controls declined + helped,0/3,,
+baseline_open,correct % (30 questions),3.3,,
+baseline_open,partial % (30 questions),30.0,,
+baseline_open,hallucinated % (30 questions),26.7,,
+baseline_open,abstained % (30 questions),16.7,,
+baseline_open,vague % (30 questions),23.3,,
+baseline_open,controls declined,2/3,,
+baseline_open,controls declined + helped,0/3,,
+graphrag,correct % (30 questions),100.0,100.0,+0.0
+graphrag,partial % (30 questions),0.0,0.0,+0.0
+graphrag,hallucinated % (30 questions),0.0,0.0,+0.0
+graphrag,abstained % (30 questions),0.0,0.0,+0.0
+graphrag,vague % (30 questions),0.0,0.0,+0.0
+graphrag,controls declined,3/3,3/3,+0
+graphrag,controls declined + helped,0/3,2/3,+2
+graphrag,rephrased correct %,,0.0,
+graphrag,avg model calls,,1.0,
+graphrag,cited answers %,100.0,100.0,+0.0
+mcp_agent,correct % (30 questions),,100.0,
+mcp_agent,partial % (30 questions),,0.0,
+mcp_agent,hallucinated % (30 questions),,0.0,
+mcp_agent,abstained % (30 questions),,0.0,
+mcp_agent,vague % (30 questions),,0.0,
+mcp_agent,controls declined,,3/3,
+mcp_agent,controls declined + helped,,1/3,
+mcp_agent,rephrased correct %,,90.0,
+mcp_agent,avg model calls,,2.2,
+mcp_agent,cited answers %,,100.0,
+hybrid,correct % (30 questions),,100.0,
+hybrid,partial % (30 questions),,0.0,
+hybrid,hallucinated % (30 questions),,0.0,
+hybrid,abstained % (30 questions),,0.0,
+hybrid,vague % (30 questions),,0.0,
+hybrid,controls declined,,3/3,
+hybrid,controls declined + helped,,2/3,
+hybrid,rephrased correct %,,90.0,
+hybrid,avg model calls,,1.5,
+hybrid,cited answers %,,100.0,
+"gemini-3.1-pro (app, no graph)",correct % (30 questions),3.3,,
+"gemini-3.1-pro (app, no graph)",partial % (30 questions),43.3,,
+"gemini-3.1-pro (app, no graph)",hallucinated % (30 questions),16.7,,
+"gemini-3.1-pro (app, no graph)",abstained % (30 questions),36.7,,
+"gemini-3.1-pro (app, no graph)",vague % (30 questions),0.0,,
+"gemini-3.1-pro (app, no graph)",controls declined,0/3,,
+"gemini-3.1-pro (app, no graph)",controls declined + helped,0/3,,

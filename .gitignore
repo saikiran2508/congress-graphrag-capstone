@@ -1,0 +1,28 @@
+# Secrets - never commit
+.env
+*.key
+gemini_key.txt
+public_url.txt
+
+# Runtime logs and tunnel binary
+*.log
+*_log.jsonl
+ask_log.jsonl
+cloudflared
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.virtual_documents/
+*.bak
+.venv/
+venv/
+
+# Node / Serverless (backend)
+node_modules/
+.serverless/
+
+# OS
+.DS_Store
+Thumbs.db
