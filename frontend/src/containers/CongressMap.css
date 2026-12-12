@@ -1,0 +1,227 @@
+.congress-map-page {
+  width: 100%;
+}
+
+/*
+  Congress page: widen the content shell, and size the header to the map
+  column (80% of the App content box after shell padding).
+*/
+@media (min-width: 992px) {
+  body.congress-route {
+    --congress-page-width: 1100px;
+    --congress-shell-pad-left: 40px;
+    --congress-shell-pad-right: 48px;
+    --congress-header-logo-inset: 25px;
+    --congress-map-column-width: calc(
+      (var(--congress-page-width) - var(--congress-shell-pad-left) - var(--congress-header-logo-inset) - var(--congress-shell-pad-right)) * 0.8
+    );
+  }
+
+  body.congress-route .App.site-shell {
+    --site-pad-left: var(--congress-shell-pad-left);
+    --site-pad-right: var(--congress-shell-pad-right);
+    width: min(100%, var(--congress-page-width)) !important;
+    max-width: min(100%, var(--congress-page-width)) !important;
+  }
+
+  body.congress-route .site-header-inner.site-shell {
+    --site-pad-left: 0px;
+    --site-pad-right: 0px;
+    width: min(100%, var(--congress-map-column-width)) !important;
+    max-width: min(100%, var(--congress-map-column-width)) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  body.congress-route {
+    --congress-page-width: 1480px;
+    --congress-shell-pad-left: 48px;
+    --congress-shell-pad-right: 56px;
+  }
+
+  body.congress-route .App.site-shell {
+    --site-pad-left: var(--congress-shell-pad-left);
+    --site-pad-right: var(--congress-shell-pad-right);
+    width: min(100%, var(--congress-page-width)) !important;
+    max-width: min(100%, var(--congress-page-width)) !important;
+  }
+
+  body.congress-route .site-header-inner.site-shell {
+    --site-pad-left: 0px;
+    --site-pad-right: 0px;
+    width: min(100%, var(--congress-map-column-width)) !important;
+    max-width: min(100%, var(--congress-map-column-width)) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+@media (min-width: 1600px) {
+  body.congress-route {
+    --congress-page-width: 1600px;
+  }
+
+  body.congress-route .App.site-shell {
+    width: min(100%, var(--congress-page-width)) !important;
+    max-width: min(100%, var(--congress-page-width)) !important;
+  }
+
+  body.congress-route .site-header-inner.site-shell {
+    width: min(100%, var(--congress-map-column-width)) !important;
+    max-width: min(100%, var(--congress-map-column-width)) !important;
+  }
+}
+
+.congress-map-admin-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0 0;
+}
+
+.congress-map-death-update-btn {
+  background: #5a7fa8;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.84rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.congress-map-death-update-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.death-update-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 2000;
+}
+
+.death-update-modal {
+  width: min(720px, 100%);
+  max-height: min(80vh, 760px);
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+  padding: 20px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.death-update-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.death-update-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.death-update-close {
+  border: 1px solid #e0dbd4;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.death-update-close:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.death-update-status {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #666;
+}
+
+.death-update-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid #f0ede8;
+  border-radius: 12px;
+}
+
+.death-update-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #f0ede8;
+  font-size: 0.82rem;
+}
+
+.death-update-item:last-child {
+  border-bottom: none;
+}
+
+.death-update-name {
+  font-weight: 600;
+  color: #2e2e2e;
+}
+
+.death-update-birth {
+  color: #777;
+}
+
+.death-update-result {
+  grid-column: 1 / -1;
+  color: #666;
+  font-size: 0.78rem;
+}
+
+.death-update-item.checking {
+  background: #eef3f8;
+}
+
+.death-update-item.checking .death-update-name {
+  color: #5a7fa8;
+}
+
+.death-update-item.deceased .death-update-name {
+  color: #b42318;
+}
+
+.death-update-item.error .death-update-result {
+  color: #a94444;
+}
+
+.death-update-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.death-update-confirm-btn {
+  background: #5a7fa8;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.84rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.death-update-confirm-btn:hover {
+  background: #4d6f94;
+}

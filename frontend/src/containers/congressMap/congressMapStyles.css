@@ -1,0 +1,2473 @@
+.congress-map-root {
+  --green:#8cc1a5;--blue:#a8bdd0;--pink:#cb90a2;--yellow:#e6d69b;
+  --bg:#ededed;--card:#ffffff;--text:#333;--muted:#67768f;
+  --accent:#5a7fa8;--radius:12px;--shadow:0 4px 24px rgba(0,0,0,0.08);
+  --congress-map-width:80%;
+  box-sizing: border-box;
+  color: var(--text);
+  padding: 12px 0 32px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: visible;
+}
+
+.congress-map-root *,
+.congress-map-root *::before,
+.congress-map-root *::after {
+  box-sizing: border-box;
+}
+
+.congress-map-root .top-bar {
+  display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:12px;
+    flex-wrap:nowrap;
+    width:var(--congress-map-width);
+    max-width:var(--congress-map-width);
+    margin:0 auto 12px;
+    padding:0;
+    box-sizing:border-box;
+}
+
+.congress-map-root .controls {
+  display:flex; gap:8px; flex-wrap:nowrap; align-items:flex-end; min-width:0; position:relative; z-index:30;
+}
+
+.congress-map-root .controls-filters {
+  flex-shrink:0;
+}
+
+.congress-map-root .controls-rank {
+  margin-left:auto; flex-shrink:0;
+}
+
+.congress-map-root .control-group {
+  display:flex; flex-direction:column; gap:4px; align-items:stretch; flex:0 0 auto; width:auto;
+}
+
+.congress-map-root .control-group label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  width: 100%;
+}
+
+.congress-map-root .control-group-party {
+  position:relative;
+  z-index:40;
+}
+
+/* Match Term / Chamber custom-select chrome */
+.congress-map-root .control-group-party .state-party-tally {
+  min-width:7.5rem;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  padding:0;
+  gap:0;
+}
+
+.congress-map-root .control-group-party .state-party-tally.is-collapsible {
+  overflow:visible;
+}
+
+.congress-map-root .control-group-party .state-party-tally.is-collapsible:not(.is-collapsed) {
+  border-radius:0;
+  z-index:41;
+}
+
+.congress-map-root .control-group-party .state-party-tally-toggle {
+  display:block;
+  width:100%;
+  height:34px;
+  padding:6px 28px 6px 10px;
+  border:1.5px solid #ddd;
+  border-radius:10px;
+  background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+  color:var(--text);
+  font:inherit;
+  font-size:14px;
+  font-weight:400;
+  line-height:20px;
+  box-shadow:var(--shadow);
+  text-align:left;
+  white-space:nowrap;
+}
+
+.congress-map-root .control-group-party .state-party-tally-toggle:hover {
+  background-color:var(--card);
+}
+
+.congress-map-root .control-group-party .state-party-tally-toggle:focus {
+  outline:none;
+  border-color:var(--accent);
+}
+
+.congress-map-root .control-group-party .state-party-tally-toggle-label {
+  letter-spacing:0;
+  font-weight:400;
+}
+
+.congress-map-root .control-group-party .state-party-tally-toggle-chevron {
+  display:none;
+}
+
+.congress-map-root .control-group-party .state-party-tally-body {
+  top:calc(100% + 4px);
+  left:0;
+  right:auto;
+  min-width:100%;
+  width:max-content;
+  max-width:min(360px, calc(100vw - 40px));
+  padding:4px 0;
+  gap:0;
+  background:var(--card);
+  border:1.5px solid #ddd;
+  border-radius:10px;
+  box-shadow:var(--shadow);
+}
+
+.congress-map-root .control-group-party .state-party-tally-row {
+  padding:8px 10px;
+  gap:8px;
+  font-size:14px;
+  font-weight:400;
+  cursor:pointer;
+}
+
+.congress-map-root .control-group-party .state-party-tally-row:hover,
+.congress-map-root .control-group-party .state-party-tally-row.is-selected {
+  background:#eef3f8;
+}
+
+.congress-map-root .control-group-party .state-party-tally-dot.is-all {
+  background:linear-gradient(135deg, #c0525a 0 50%, #5a7fa8 50% 100%);
+}
+
+.congress-map-root .custom-select {
+  position:relative; width:max-content; max-width:min(360px, calc(100vw - 40px));
+}
+
+.congress-map-root .custom-select-width-measure {
+  position:absolute;
+  visibility:hidden;
+  white-space:nowrap;
+  pointer-events:none;
+  font-size:14px;
+  font-family:inherit;
+  padding:0 38px 0 10px;
+}
+
+.congress-map-root .custom-select-trigger {
+  appearance:none;
+    -webkit-appearance:none;
+    display:block;
+    width:100%;
+    background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+    border:1.5px solid #ddd;
+    border-radius:10px;
+    padding:6px 28px 6px 10px;
+    font-size: 14px;
+    color:var(--text);
+    cursor:pointer;
+    box-shadow:var(--shadow);
+    height:34px;
+    text-align:left;
+    white-space:nowrap;
+}
+
+.congress-map-root .custom-select-trigger:focus {
+  outline:none; border-color:var(--accent);
+}
+
+.congress-map-root .custom-select-menu {
+  display:none;
+    position:absolute;
+    top:calc(100% + 4px);
+    left:0;
+    right:auto;
+    min-width:100%;
+    width:max-content;
+    max-width:min(360px, calc(100vw - 40px));
+    max-height:240px;
+    overflow-y:auto;
+    overflow-x:hidden;
+    background:var(--card);
+    border:1.5px solid #ddd;
+    border-radius:10px;
+    box-shadow:var(--shadow);
+    z-index:1000;
+    list-style:none;
+    margin:0;
+    padding:4px 0;
+}
+
+.congress-map-root .custom-select.open .custom-select-menu {
+  display:block;
+}
+
+/* Term list is long — keep the menu mounted (not display:none) so macOS paints a
+   classic scrollbar immediately, not only after the first wheel scroll. */
+.congress-map-root .control-group-term .custom-select-menu {
+  display:block;
+  visibility:hidden;
+  pointer-events:none;
+  overflow-y:scroll;
+  scrollbar-gutter:stable;
+  scrollbar-width:auto;
+  scrollbar-color:#8f8a82 #eeeae3;
+}
+
+.congress-map-root .control-group-term .custom-select.open .custom-select-menu {
+  visibility:visible;
+  pointer-events:auto;
+}
+
+.congress-map-root .control-group-term .custom-select-menu::-webkit-scrollbar {
+  -webkit-appearance:none;
+  width:12px;
+  display:block;
+}
+
+.congress-map-root .control-group-term .custom-select-menu::-webkit-scrollbar-track {
+  background:#eeeae3;
+  border-left:1px solid #e0dbd4;
+  border-radius:0 8px 8px 0;
+}
+
+.congress-map-root .control-group-term .custom-select-menu::-webkit-scrollbar-thumb {
+  background:#8f8a82;
+  border-radius:6px;
+  border:2px solid #eeeae3;
+  min-height:36px;
+}
+
+.congress-map-root .control-group-term .custom-select-menu::-webkit-scrollbar-thumb:hover {
+  background:#6f6a63;
+}
+
+.congress-map-root .custom-select-option {
+  padding:8px 10px;
+    font-size: 14px;
+    color:var(--text);
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+.congress-map-root .custom-select-option:hover,
+.congress-map-root .custom-select-option.selected {
+  background:#eef3f8;
+}
+
+.congress-map-root .control-group-native-select {
+  position:absolute;
+    width:1px;
+    height:1px;
+    opacity:0;
+    pointer-events:none;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+    padding:0;
+    margin:-1px;
+}
+
+.congress-map-root .controls-rank .custom-select-menu {
+  left:auto;
+  right:0;
+}
+
+.congress-map-root #map-layout {
+  width:100%; max-width:none; margin:0; padding:0; box-sizing:border-box;
+}
+
+.congress-map-root #map-layout.is-zoomed,
+.congress-map-root #map-layout.is-bills-partners {
+  display:grid;
+  grid-template-columns:minmax(0, 1fr);
+  gap:16px;
+  align-items:start;
+  width:var(--congress-map-width);
+  max-width:var(--congress-map-width);
+  margin-left:auto;
+  margin-right:auto;
+  box-sizing:border-box;
+}
+
+.congress-map-root #map-layout.is-zoomed:has(#name-list.visible),
+.congress-map-root #map-layout.is-bills-partners {
+  grid-template-columns:240px minmax(0, 1fr);
+}
+
+.congress-map-root #map-layout.is-zoomed #map-card,
+.congress-map-root #map-layout.is-bills-partners #map-card {
+  width:100%;
+  max-width:none;
+  margin-left:0;
+  margin-right:0;
+}
+
+.congress-map-root #map-layout.is-zoom-settling #map {
+  visibility:hidden;
+}
+
+.congress-map-root .map-filter-bar {
+  display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:0;
+    padding:0;
+}
+
+.congress-map-root .map-filter-bar[hidden],
+.congress-map-root .map-filter-bar.is-bills-hidden,
+.congress-map-root .rep-search[hidden],
+.congress-map-root .rep-search.is-bills-hidden,
+.congress-map-root .map-bottom-bar[hidden],
+.congress-map-root .map-bottom-bar.is-bills-hidden {
+  display:none !important;
+}
+
+.congress-map-root .map-bottom-bar {
+  display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:16px;
+    width:var(--congress-map-width);
+    max-width:var(--congress-map-width);
+    margin:16px auto 0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+.congress-map-root #map-layout.is-zoomed + .map-bottom-bar {
+  display:none;
+}
+
+.congress-map-root .map-filter-btn {
+  background:var(--card);
+    color:var(--text);
+    border:1px solid #e8e4de;
+    border-radius:99px;
+    padding:8px 16px;
+    font-size: 13px;
+    font-weight:500;
+    cursor:default;
+    box-shadow:0 1px 4px rgba(0,0,0,0.04);
+}
+
+.congress-map-root .map-filter-btn-action {
+  cursor:pointer;
+}
+
+.congress-map-root .map-filter-btn-action:hover {
+  border-color:#d8d2ca;
+  background:#faf9f7;
+}
+
+.congress-map-root .map-filter-btn.is-active {
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+}
+
+.congress-map-root .map-filter-btn.is-active:hover {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+  filter:brightness(0.96);
+}
+
+.congress-map-root #members-section {
+  display:none;
+  width:var(--congress-map-width);
+  max-width:var(--congress-map-width);
+  margin:28px auto 0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+.congress-map-root #members-section.visible {
+  display:block;
+}
+
+.congress-map-root #shared-bills-section {
+  display:none;
+  width:var(--congress-map-width);
+  max-width:var(--congress-map-width);
+  margin:8px auto 0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+.congress-map-root #shared-bills-section.visible {
+  display:block;
+}
+
+.congress-map-root .shared-bills-panel {
+  position:relative;
+  width:100%;
+  background:var(--card);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  padding:20px 22px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  font-family:inherit;
+  box-sizing:border-box;
+}
+
+.congress-map-root .shared-bills-header {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:36px;
+}
+
+.congress-map-root .shared-bills-header h3 {
+  margin:0;
+  width:100%;
+  text-align:center;
+  font-size:1.375rem;
+  font-weight:600;
+  line-height:1.35;
+  color:var(--text);
+  letter-spacing:-0.01em;
+}
+
+.congress-map-root .shared-bills-wrap {
+  width:100%;
+  overflow:visible;
+  border:1px solid #f0ede8;
+  border-radius:12px;
+  background:#fff;
+  box-sizing:border-box;
+  max-height:none;
+}
+
+.congress-map-root .shared-bills-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:1.0625rem;
+}
+
+.congress-map-root .shared-bills-table th,
+.congress-map-root .shared-bills-table td {
+  padding:12px 14px;
+  text-align:left;
+  vertical-align:top;
+  border-bottom:1px solid #f0ede8;
+}
+
+.congress-map-root .shared-bills-table th {
+  position:sticky;
+  top:0;
+  z-index:1;
+  background:#faf9f7;
+  font-size:0.875rem;
+  font-weight:600;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.congress-map-root .shared-bills-table th.shared-bills-sortable {
+  cursor:pointer;
+  user-select:none;
+  white-space:nowrap;
+}
+
+.congress-map-root .shared-bills-table th.shared-bills-sortable:hover {
+  color:var(--text);
+}
+
+.congress-map-root .shared-bills-table th.shared-bills-sortable[aria-sort="ascending"]::after,
+.congress-map-root .shared-bills-table th.shared-bills-sortable[aria-sort="descending"]::after {
+  content:"";
+  display:inline-block;
+  margin-left:0.35em;
+  border-left:4px solid transparent;
+  border-right:4px solid transparent;
+}
+
+.congress-map-root .shared-bills-table th.shared-bills-sortable[aria-sort="ascending"]::after {
+  border-bottom:5px solid currentColor;
+  vertical-align:2px;
+}
+
+.congress-map-root .shared-bills-table th.shared-bills-sortable[aria-sort="descending"]::after {
+  border-top:5px solid currentColor;
+  vertical-align:-1px;
+}
+
+.congress-map-root .shared-bills-table tr:last-child td {
+  border-bottom:none;
+}
+
+.congress-map-root .shared-bills-table .shared-bills-col-bill {
+  white-space:nowrap;
+  font-weight:600;
+  color:var(--text);
+}
+
+.congress-map-root .shared-bills-table .shared-bills-col-title {
+  min-width:14rem;
+  color:var(--text);
+}
+
+.congress-map-root .shared-bills-table .shared-bills-col-sponsor {
+  white-space:nowrap;
+}
+
+.congress-map-root .shared-bills-table .shared-bills-col-count,
+.congress-map-root .shared-bills-table .shared-bills-col-date {
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+}
+
+.congress-map-root .members-panel,
+.congress-map-root #rep-table-modal {
+  position:relative;
+  width:100%;
+  background:var(--card);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  padding:20px 22px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  font-family:inherit;
+  box-sizing:border-box;
+}
+
+.congress-map-root .rep-table-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:36px;
+}
+
+.congress-map-root .rep-table-header button {
+  cursor:pointer;
+}
+
+.congress-map-root .rep-table-title-nav {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+
+.congress-map-root .rep-table-nav-btn {
+  flex:0 0 auto;
+  width:36px;
+  height:36px;
+  border:1px solid #e0dbd4;
+  background:#fff;
+  border-radius:8px;
+  padding:0;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:1.125rem;
+  line-height:1;
+  color:var(--text);
+}
+
+.congress-map-root .rep-table-nav-btn:hover:not(:disabled) {
+  background:#f7f5f2;
+}
+
+.congress-map-root .rep-table-nav-btn:disabled {
+  opacity:0.35;
+  cursor:not-allowed;
+}
+
+.congress-map-root .rep-table-header h3 {
+  margin:0;
+  font-size:1.375rem;
+  font-weight:600;
+  line-height:1.3;
+  color:var(--text);
+  letter-spacing:-0.01em;
+  white-space:nowrap;
+}
+
+.congress-map-root .rep-table-header-end {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-left:auto;
+  min-width:0;
+  flex:0 1 auto;
+}
+
+.congress-map-root .rep-table-status {
+  margin:0;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  text-align:right;
+  font-size:1.25rem;
+  line-height:1.3;
+  color:var(--text);
+  font-weight:600;
+  letter-spacing:-0.01em;
+}
+
+.congress-map-root .rep-table-wrap {
+  width:100%;
+  overflow-x:auto;
+  overflow-y:visible;
+  border:1px solid #f0ede8;
+  border-radius:12px;
+  background:#fff;
+  box-sizing:border-box;
+}
+
+.congress-map-root .rep-table {
+  width:100%;
+  max-width:none;
+  table-layout:auto;
+  border-collapse:collapse;
+  font-family:inherit;
+  font-size:14px;
+  line-height:1.5;
+}
+
+/* Applied once leftover width is split evenly onto the measured column widths. */
+.congress-map-root .rep-table.rep-table-stretched {
+  width:100%;
+  table-layout:fixed;
+}
+
+.congress-map-root .rep-table.rep-table-stretched th,
+.congress-map-root .rep-table.rep-table-stretched td {
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.congress-map-root .rep-table th,
+.congress-map-root .rep-table td {
+  padding:12px 16px;
+  border-bottom:1px solid #f0ede8;
+  text-align:left;
+  vertical-align:middle;
+  white-space:nowrap;
+  width:1%;
+}
+
+.congress-map-root .rep-table th {
+  position:sticky;
+  top:0;
+  background:#f8f6f2;
+  z-index:2;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.congress-map-root .rep-table thead tr.rep-table-totals-row td {
+  position:sticky;
+  top:var(--rep-table-head-height, 44px);
+  z-index:1;
+  background:#f3f1ec;
+  font-weight:600;
+  font-size:13px;
+  color:var(--text);
+  text-transform:none;
+  letter-spacing:0;
+  border-bottom:1px solid #e4e0d8;
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+}
+
+.congress-map-root .rep-table thead tr.rep-table-totals-row td#rep-table-totals-networth,
+.congress-map-root .rep-table thead tr.rep-table-totals-row td#rep-table-totals-sponsored,
+.congress-map-root .rep-table thead tr.rep-table-totals-row td#rep-table-totals-cosponsored {
+  white-space:pre;
+}
+
+.congress-map-root .rep-table thead tr.rep-table-totals-row td#rep-table-totals-gender,
+.congress-map-root .rep-table thead tr.rep-table-totals-row td#rep-table-totals-party {
+  white-space:pre;
+}
+
+.congress-map-root .rep-table thead tr.rep-table-totals-row td#rep-table-totals-gender {
+  text-align:left;
+}
+
+.congress-map-root .rep-table.rep-table-full-party-names th.rep-table-party-col,
+.congress-map-root .rep-table.rep-table-full-party-names td.rep-table-party-col {
+  white-space:nowrap;
+}
+
+.congress-map-root .rep-table th[data-sort="age"],
+.congress-map-root .rep-table thead tr.rep-table-totals-row td#rep-table-totals-age {
+  min-width:6.5rem;
+}
+
+.congress-map-root .rep-table thead tr.rep-table-totals-row td#rep-table-totals-age {
+  white-space:pre;
+}
+
+.congress-map-root .rep-table thead tr.rep-table-totals-row td:first-child {
+  font-weight:700;
+}
+
+.congress-map-root .rep-table th.rep-table-sortable {
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.congress-map-root .rep-table th.rep-table-sortable:hover {
+  color:var(--text);
+}
+
+.congress-map-root .rep-table th.rep-table-sortable[aria-sort="ascending"]::after,
+.congress-map-root .rep-table th.rep-table-sortable[aria-sort="descending"]::after {
+  margin-left:4px;
+  font-size:10px;
+  color:var(--accent);
+}
+
+.congress-map-root .rep-table th.rep-table-sortable[aria-sort="ascending"]::after {
+  content:"▲";
+}
+
+.congress-map-root .rep-table th.rep-table-sortable[aria-sort="descending"]::after {
+  content:"▼";
+}
+
+/* width:1% + nowrap shrink-wraps each column to its longest cell
+   (Name = longest name). Equal padding keeps gutters even. */
+.congress-map-root .rep-table th:nth-child(5),
+.congress-map-root .rep-table td:nth-child(5),
+.congress-map-root .rep-table th.rep-table-networth-col,
+.congress-map-root .rep-table td.rep-table-networth-col,
+.congress-map-root .rep-table th.rep-table-bills-col,
+.congress-map-root .rep-table td.rep-table-bills-col {
+  font-variant-numeric:tabular-nums;
+}
+
+.congress-map-root .rep-table:not(.rep-table-has-networth) .rep-table-networth-col {
+  display:none;
+}
+
+.congress-map-root .rep-table:not(.rep-table-has-bills) .rep-table-bills-col {
+  display:none;
+}
+
+.congress-map-root .rep-table tbody tr:hover {
+  background:#faf9f7;
+}
+
+.congress-map-root .rep-table tbody tr:last-child td {
+  border-bottom:none;
+}
+
+.congress-map-root .rep-table td:first-child {
+  font-weight:600;
+  font-size:14px;
+  color:var(--text);
+}
+
+.congress-map-root .rep-table-name-cell {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  white-space:nowrap;
+}
+
+.congress-map-root .rep-table-name-text {
+  min-width:0;
+}
+
+.congress-map-root .rep-table-vote-actions {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
+}
+
+.congress-map-root .rep-table-vote-item {
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+}
+
+.congress-map-root .rep-table-vote-btn {
+  width:26px;
+  height:26px;
+  padding:0;
+  border:1px solid #e0dbd4;
+  border-radius:7px;
+  background:#fff;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  transition:background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.congress-map-root .rep-table-vote-btn:hover:not(:disabled) {
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.congress-map-root .rep-table-vote-btn.active.up {
+  background:#eaf7ee;
+  border-color:#6aab7a;
+  color:#3d7a4e;
+}
+
+.congress-map-root .rep-table-vote-btn.active.down {
+  background:#fdeaea;
+  border-color:#c97878;
+  color:#a94444;
+}
+
+.congress-map-root .rep-table-vote-btn:disabled {
+  opacity:0.55;
+  cursor:not-allowed;
+}
+
+.congress-map-root .rep-table-vote-btn svg {
+  width:13px;
+  height:13px;
+  fill:currentColor;
+}
+
+.congress-map-root .rep-table-vote-count {
+  font-size:11px;
+  font-weight:500;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  min-width:1.1em;
+  line-height:1;
+}
+
+.congress-map-root .rep-table td:nth-child(2) {
+  font-size:13px;
+  color:var(--muted);
+}
+
+.congress-map-root .rep-table a {
+  color:var(--accent);
+  text-decoration:none;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size:13px;
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:0.01em;
+}
+
+.congress-map-root .rep-table a:hover {
+  color:#4d6f94;
+  text-decoration:underline;
+}
+
+.congress-map-root .age-chart-overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(20, 20, 20, 0.45);
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+.congress-map-root .age-chart-overlay.hidden {
+  display:none;
+}
+
+.congress-map-root .age-chart-modal {
+  position:relative;
+  width:min(1100px, calc(100vw - 48px));
+  height:min(640px, calc(100vh - 48px));
+  max-height:min(720px, calc(100vh - 48px));
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  padding:20px 22px 18px;
+}
+
+.congress-map-root .age-chart-modal.age-chart-modal-floating {
+  position:fixed;
+  margin:0;
+  max-width:none;
+  max-height:none;
+}
+
+.congress-map-root .age-chart-header {
+  display:grid;
+  grid-template-columns:minmax(120px, 1fr) auto minmax(120px, 1fr);
+  align-items:center;
+  column-gap:16px;
+  margin:0 0 6px;
+  cursor:grab;
+}
+
+.congress-map-root .age-chart-modal.age-chart-modal-dragging .age-chart-header {
+  cursor:grabbing;
+}
+
+.congress-map-root .age-chart-header-left {
+  justify-self:start;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;
+  cursor:default;
+}
+
+.congress-map-root .age-chart-chamber-label {
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.congress-map-root .age-chart-chamber-select {
+  appearance:none;
+  -webkit-appearance:none;
+  min-width:118px;
+  border:1px solid #e0dbd4;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2367768f' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center;
+  border-radius:8px;
+  padding:8px 28px 8px 10px;
+  font:inherit;
+  font-size:13px;
+  color:var(--text);
+  cursor:pointer;
+}
+
+.congress-map-root .age-chart-title-block {
+  grid-column:2;
+  justify-self:center;
+  text-align:center;
+  max-width:min(520px, 100%);
+  min-width:0;
+}
+
+.congress-map-root .age-chart-header h3 {
+  margin:0;
+  font-size:1.45rem;
+  font-weight:600;
+  color:var(--text);
+  text-align:center;
+  line-height:1.25;
+}
+
+.congress-map-root .age-chart-title-sub {
+  margin:4px 0 0;
+  font-size:1.05rem;
+  font-weight:500;
+  color:var(--muted);
+  line-height:1.3;
+}
+
+.congress-map-root .age-chart-close {
+  justify-self:end;
+  grid-column:3;
+  border:1px solid #e0dbd4;
+  background:#fff;
+  border-radius:8px;
+  padding:8px 12px;
+  font-size:13px;
+  cursor:pointer;
+  color:var(--text);
+}
+
+.congress-map-root .age-chart-status {
+  margin:0 0 12px;
+  font-size:0.95rem;
+  color:var(--muted);
+}
+
+.congress-map-root .age-chart-wrap {
+  flex:1 1 auto;
+  min-height:0;
+  overflow:hidden;
+  border:1px solid #efebe4;
+  border-radius:10px;
+  background:#fbfaf8;
+}
+
+.congress-map-root .age-chart {
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+
+.congress-map-root .age-chart svg {
+  display:block;
+  max-width:100%;
+  max-height:100%;
+}
+
+.congress-map-root .age-chart-empty {
+  margin:48px 24px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.congress-map-root .age-chart-axis-label {
+  fill:var(--muted);
+  font-size:12px;
+  font-weight:500;
+}
+
+.congress-map-root .age-chart-bar {
+  fill:var(--accent);
+  opacity:0.82;
+  cursor:default;
+}
+
+.congress-map-root .age-chart-bar:hover {
+  opacity:1;
+}
+
+.congress-map-root .age-chart-bar.is-current {
+  fill:#3f5f82;
+  opacity:1;
+}
+
+.congress-map-root .age-chart-tooltip {
+  position:absolute;
+  pointer-events:none;
+  z-index:2;
+  background:#fff;
+  border:1px solid #e4e0d8;
+  border-radius:8px;
+  padding:8px 10px;
+  font-size:12px;
+  line-height:1.45;
+  color:var(--text);
+  box-shadow:0 4px 16px rgba(0,0,0,0.08);
+  white-space:nowrap;
+}
+
+.congress-map-root .age-chart-resize-handle {
+  position:absolute;
+  right:8px;
+  bottom:8px;
+  width:18px;
+  height:18px;
+  cursor:nwse-resize;
+  touch-action:none;
+  opacity:0.55;
+  background:
+    linear-gradient(135deg, transparent 0 45%, #b8b0a6 45% 52%, transparent 52% 62%, #b8b0a6 62% 69%, transparent 69% 79%, #b8b0a6 79% 86%, transparent 86%);
+}
+
+.congress-map-root .age-chart-resize-handle:hover {
+  opacity:0.85;
+}
+
+body.age-chart-modal-interacting {
+  user-select:none;
+}
+
+body.age-chart-modal-resizing,
+body.age-chart-modal-resizing * {
+  cursor:nwse-resize !important;
+}
+
+body.age-chart-modal-dragging,
+body.age-chart-modal-dragging * {
+  cursor:grabbing !important;
+}
+
+body.age-chart-modal-dragging .age-chart-header button,
+body.age-chart-modal-resizing .age-chart-header button {
+  cursor:grabbing !important;
+}
+
+.congress-map-root .gender-chart-legend {
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin:8px 0 0;
+  font-size:12px;
+  font-weight:500;
+  color:var(--muted);
+}
+
+.congress-map-root .gender-chart-legend-item {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+
+.congress-map-root .gender-chart-legend-item::before {
+  content:"";
+  width:10px;
+  height:10px;
+  border-radius:2px;
+}
+
+.congress-map-root .gender-chart-legend-male::before {
+  background:#5a7fa8;
+}
+
+.congress-map-root .gender-chart-legend-female::before {
+  background:#cb90a2;
+}
+
+.congress-map-root .gender-chart-bar {
+  opacity:0.9;
+  cursor:default;
+}
+
+.congress-map-root .gender-chart-bar:hover {
+  opacity:1;
+}
+
+.congress-map-root .gender-chart-bar.is-current {
+  stroke:#2f3f52;
+  stroke-width:0.75;
+}
+
+.congress-map-root .party-chart-legend-swatch {
+  width:10px;
+  height:10px;
+  border-radius:2px;
+  flex:0 0 auto;
+}
+
+.congress-map-root .party-chart-tooltip-parties {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin:6px 0;
+}
+
+.congress-map-root .party-chart-tooltip-party {
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.congress-map-root .party-chart-tooltip-count {
+  flex:0 0 3ch;
+  min-width:3ch;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+.congress-map-root .party-chart-tooltip-party-name {
+  font-weight:600;
+}
+
+.congress-map-root .age-chart-tooltip-footer,
+.congress-map-root .party-chart-tooltip-footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-top:2px;
+  font-weight:600;
+}
+
+.congress-map-root .party-chart-bar {
+  opacity:0.9;
+  cursor:default;
+}
+
+.congress-map-root .party-chart-bar:hover {
+  opacity:1;
+}
+
+.congress-map-root .party-chart-bar.is-current {
+  stroke:#2f3f52;
+  stroke-width:0.75;
+}
+
+.congress-map-root .rep-search {
+  position:relative;
+    width:min(320px, 100%);
+    flex-shrink:0;
+    margin-left:auto;
+}
+
+.congress-map-root .rep-search-input {
+  width:100%;
+    background:var(--card);
+    border:1.5px solid #ddd;
+    border-radius:10px;
+    padding:8px 12px;
+    font-size: 14px;
+    color:var(--text);
+    box-shadow:var(--shadow);
+    outline:none;
+}
+
+.congress-map-root .rep-search-input:focus {
+  border-color:var(--accent);
+}
+
+.congress-map-root .rep-search-results {
+  display:none;
+    position:absolute;
+    top:auto;
+    bottom:calc(100% + 6px);
+    right:0;
+    left:0;
+    max-height:min(280px, 40vh);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    background:var(--card);
+    border:1.5px solid #ddd;
+    border-radius:10px;
+    box-shadow:var(--shadow);
+    z-index:1200;
+    list-style:none;
+    margin:0;
+    padding:4px 0;
+}
+
+.congress-map-root .rep-search-results.visible {
+  display:block;
+}
+
+.congress-map-root .rep-search-result {
+  padding:10px 12px;
+    cursor:pointer;
+    border-bottom:0.5px solid #f0ede8;
+}
+
+.congress-map-root .rep-search-result:last-child {
+  border-bottom:none;
+}
+
+.congress-map-root .rep-search-result:hover,
+.congress-map-root .rep-search-result.active {
+  background:#eef3f8;
+}
+
+.congress-map-root .rep-search-result-name {
+  font-size: 14px;
+    font-weight:600;
+    color:var(--text);
+}
+
+.congress-map-root .rep-search-result-meta {
+  margin-top:2px;
+    font-size: 12px;
+    color:var(--muted);
+}
+
+.congress-map-root .rep-search-empty {
+  padding:10px 12px;
+    font-size: 13px;
+    color:var(--muted);
+}
+
+.congress-map-root #map-card {
+  width:var(--congress-map-width);
+  max-width:var(--congress-map-width);
+  margin-left:auto;
+  margin-right:auto;
+  box-sizing:border-box;
+  background:var(--card); border-radius:20px; box-shadow:var(--shadow); padding:12px 16px 16px; position:relative; overflow:visible;
+}
+
+.congress-map-root .map-cosponsor-control {
+  position:absolute;
+  left:50%;
+  top:8px;
+  transform:translateX(-50%);
+  display:none;
+  align-items:center;
+  gap:10px;
+  margin:0;
+  padding:6px 12px;
+  background:rgba(255,255,255,0.96);
+  border:1px solid #e8e4de;
+  border-radius:99px;
+  box-shadow:0 1px 6px rgba(0,0,0,0.06);
+  pointer-events:auto;
+  white-space:nowrap;
+  z-index:12;
+}
+
+.congress-map-root .map-cosponsor-control.is-visible {
+  display:inline-flex;
+}
+
+.congress-map-root .map-cosponsor-label {
+  margin:0;
+  font-size:13px;
+  font-weight:500;
+  color:var(--text);
+  line-height:1;
+}
+
+.congress-map-root .map-cosponsor-slider {
+  width:140px;
+  margin:0;
+  accent-color:var(--accent);
+  cursor:pointer;
+}
+
+.congress-map-root .map-cosponsor-value {
+  min-width:1.25em;
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+.congress-map-root .state-party-tally {
+  display:none;
+  position:relative;
+  left:auto;
+  top:auto;
+  z-index:5;
+  flex-direction:column;
+  align-items:stretch;
+  gap:4px;
+  padding:6px 10px;
+  background:rgba(255,255,255,0.92);
+  border:1px solid #ebe6df;
+  border-radius:10px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.06);
+  pointer-events:none;
+  max-width:none;
+  white-space:nowrap;
+}
+
+.congress-map-root .state-party-tally:not([hidden]) {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:4px;
+}
+
+.congress-map-root .state-party-tally.is-collapsible {
+  pointer-events:auto;
+  gap:0;
+  padding:0;
+  overflow:visible;
+  position:relative;
+  width:max-content;
+  max-width:none;
+  flex:0 0 auto;
+}
+
+.congress-map-root .state-party-tally.is-collapsible:not(.is-collapsed) {
+  border-bottom-left-radius:0;
+  border-bottom-right-radius:0;
+}
+
+.congress-map-root .state-party-tally-toggle {
+  appearance:none;
+  -webkit-appearance:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  margin:0;
+  padding:6px 10px;
+  border:0;
+  background:transparent;
+  color:var(--text);
+  font:inherit;
+  font-size:13px;
+  font-weight:600;
+  line-height:1.2;
+  cursor:pointer;
+  text-align:left;
+}
+
+.congress-map-root .state-party-tally-toggle:hover {
+  background:rgba(0,0,0,0.03);
+}
+
+.congress-map-root .state-party-tally-toggle-label {
+  letter-spacing:0.02em;
+}
+
+.congress-map-root .state-party-tally-toggle-chevron {
+  width:0.65em;
+  height:0.65em;
+  border-right:1.5px solid var(--muted);
+  border-bottom:1.5px solid var(--muted);
+  transform:rotate(-45deg);
+  transition:transform 0.15s ease;
+  flex-shrink:0;
+  margin-top:0.1em;
+}
+
+.congress-map-root .state-party-tally:not(.is-collapsed) .state-party-tally-toggle-chevron {
+  transform:rotate(45deg);
+  margin-top:-0.1em;
+}
+
+.congress-map-root .state-party-tally-sizer {
+  height:0;
+  max-height:0;
+  overflow:hidden;
+  visibility:hidden;
+  pointer-events:none;
+  margin:0;
+  padding:0 10px;
+  border:0;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:4px;
+  box-sizing:border-box;
+}
+
+.congress-map-root .state-party-tally-body {
+  position:absolute;
+  top:calc(100% - 1px);
+  left:0;
+  right:0;
+  z-index:8;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:4px;
+  margin:0;
+  padding:4px 10px 8px;
+  width:100%;
+  box-sizing:border-box;
+  background:rgba(255,255,255,0.96);
+  border:1px solid #ebe6df;
+  border-top:0;
+  border-radius:0 0 10px 10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.congress-map-root .state-party-tally.is-collapsed .state-party-tally-body {
+  display:none;
+}
+
+.congress-map-root .state-party-tally-row {
+  display:grid;
+  grid-template-columns:4ch 10px max-content;
+  column-gap:8px;
+  align-items:center;
+  font-size:13px;
+  font-weight:500;
+  line-height:1.2;
+  color:var(--text);
+  white-space:nowrap;
+  width:max-content;
+  box-sizing:border-box;
+}
+
+.congress-map-root .state-party-tally-body .state-party-tally-row {
+  width:100%;
+  grid-template-columns:4ch 10px max-content;
+}
+
+.congress-map-root .state-party-tally-dot {
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  justify-self:center;
+}
+
+.congress-map-root .state-party-tally-count {
+  font-variant-numeric:tabular-nums;
+  font-weight:600;
+  text-align:right;
+}
+
+.congress-map-root .state-party-tally-name {
+  color:var(--muted);
+  text-align:left;
+  overflow:visible;
+  text-overflow:clip;
+  white-space:nowrap;
+}
+
+.congress-map-root .zoom-out-hint {
+  display:none;
+  font-size: 12px;
+  font-weight:500;
+  letter-spacing:0.04em;
+  color:var(--muted);
+  text-align:left;
+  margin:0 0 10px;
+  pointer-events:none;
+}
+
+.congress-map-root #map-layout.is-zoomed .zoom-out-hint {
+  display:block;
+}
+
+.congress-map-root #map {
+  position:relative;
+  aspect-ratio:975 / 610;
+}
+
+.congress-map-root #map svg {
+  display:block; width:100%; height:auto;
+}
+
+.congress-map-root #spinner {
+  display:none; position:absolute; inset:0; background:rgba(255,255,255,0.65); border-radius:20px; align-items:center; justify-content:center; z-index:10;
+}
+
+.congress-map-root #spinner.active {
+  display:flex;
+}
+
+.congress-map-root .spin-ring {
+  width:36px; height:36px; border:3px solid #ddd; border-top-color:var(--accent); border-radius:50%; animation:spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform:rotate(360deg); } }
+
+.congress-map-root .state-path {
+  cursor:pointer;
+}
+
+.congress-map-root .badge-group {
+  cursor:pointer;
+}
+
+.congress-map-root .rep-badge-bg {
+  fill:rgba(255,255,255,0.9);
+}
+
+.congress-map-root .rep-badge-text {
+  font-family: inherit; font-size: 10px; font-weight: 500; fill: #333; dominant-baseline:central; text-anchor:middle; pointer-events:none;
+}
+
+.congress-map-root .rep-dot {
+  cursor:pointer;
+}
+
+.congress-map-root .dot-tooltip {
+  position:fixed; background:rgba(30,30,30,0.88); color:#fff; padding:6px 10px; border-radius:8px; font-size:12px; pointer-events:none; z-index:400; white-space:nowrap;
+}
+
+.state-hover-tip.dot-tooltip {
+  position:fixed;
+  z-index:400;
+  pointer-events:auto;
+  display:flex;
+  flex-direction:column;
+  background:rgba(30,30,30,0.92);
+  color:#fff;
+  border-radius:8px;
+  white-space:normal;
+  width:max-content;
+  max-width:min(260px, calc(100vw - 16px));
+  max-height:min(50vh, 360px);
+  padding:8px 4px 8px 10px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.22);
+  box-sizing:border-box;
+}
+
+.state-hover-tip .state-hover-tip-title {
+  flex:0 0 auto;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.72);
+  margin:0 6px 4px 0;
+}
+
+.state-hover-tip .state-hover-tip-hint {
+  flex:0 0 auto;
+  font-size:10px;
+  font-weight:500;
+  color:rgba(255,255,255,0.55);
+  margin:0 6px 6px 0;
+}
+
+.state-hover-tip .state-hover-tip-empty {
+  font-size:12px;
+  color:rgba(255,255,255,0.75);
+  padding-right:6px;
+}
+
+.state-hover-tip .state-hover-tip-list {
+  list-style:none;
+  margin:0;
+  padding:0 6px 0 0;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+
+.state-hover-tip .state-hover-tip-list::-webkit-scrollbar {
+  width:5px;
+}
+
+.state-hover-tip .state-hover-tip-list::-webkit-scrollbar-thumb {
+  background:rgba(255,255,255,0.28);
+  border-radius:99px;
+}
+
+.state-hover-tip .state-hover-tip-item {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:12px;
+  line-height:1.25;
+  color:#fff;
+}
+
+.state-hover-tip .state-hover-tip-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+
+.congress-map-root #name-list {
+  display:none;
+  flex-direction:column;
+  background:var(--card);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  padding:12px;
+  width:100%;
+  max-height:min(70vh, 560px);
+  overflow:hidden;
+  box-sizing:border-box;
+}
+
+.congress-map-root #name-list.visible {
+  display:flex;
+}
+
+.congress-map-root #map-layout.is-zoomed #name-list.visible,
+.congress-map-root #map-layout.is-bills-partners #name-list.visible {
+  position:static;
+  top:auto;
+  right:auto;
+  z-index:auto;
+  overflow:hidden;
+}
+
+.congress-map-root #map-layout.is-bills-partners #name-list.visible {
+  max-height:none;
+  align-self:stretch;
+  /* Keep left/top/bottom padding; flush the scrollbar to the card's right edge. */
+  padding:12px 0 12px 12px;
+}
+
+.congress-map-root #name-list-items {
+  flex:1 1 auto;
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+
+.congress-map-root #name-list-items::-webkit-scrollbar {
+  width:4px;
+}
+
+.congress-map-root #name-list-items::-webkit-scrollbar-thumb {
+  background:#ddd; border-radius:4px;
+}
+
+.congress-map-root #map-layout.is-bills-partners #name-list-items {
+  margin-right:0;
+  padding-right:0;
+  scrollbar-gutter:stable;
+  scrollbar-width:auto;
+  scrollbar-color:#b0aaa0 #f0ede8;
+}
+
+.congress-map-root #map-layout.is-bills-partners #name-list-items::-webkit-scrollbar {
+  width:14px;
+}
+
+.congress-map-root #map-layout.is-bills-partners #name-list-items::-webkit-scrollbar-track {
+  background:#f0ede8;
+  border-radius:0;
+}
+
+.congress-map-root #map-layout.is-bills-partners #name-list-items::-webkit-scrollbar-thumb {
+  background:#b0aaa0;
+  border-radius:8px 0 0 8px;
+  border:3px solid #f0ede8;
+  border-right-width:0;
+  background-clip:padding-box;
+  min-height:40px;
+}
+
+.congress-map-root #map-layout.is-bills-partners #name-list-items::-webkit-scrollbar-thumb:hover {
+  background:#8f897f;
+  border:3px solid #f0ede8;
+  border-right-width:0;
+  background-clip:padding-box;
+}
+
+.congress-map-root .name-list-title {
+  flex:0 0 auto;
+  font-size: 12px;
+  font-weight:500;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  margin:0 0 8px;
+  padding-bottom:2px;
+  background:var(--card);
+  position:sticky;
+  top:0;
+  z-index:1;
+}
+
+.congress-map-root #map-layout.is-bills-partners .name-list-title {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:4px;
+  text-transform:none;
+  letter-spacing:normal;
+  padding-right:12px;
+  box-sizing:border-box;
+}
+
+.congress-map-root #map-layout.is-bills-partners .name-list-title-label {
+  font-size:12px;
+  font-weight:500;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+}
+
+.congress-map-root #map-layout.is-bills-partners .name-list-title-person {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+
+.congress-map-root #map-layout.is-bills-partners .name-list-title-person .name-dot {
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  flex-shrink:0;
+  display:inline-block;
+}
+
+.congress-map-root #map-layout.is-bills-partners .name-list-title-name {
+  font-size:14px;
+  font-weight:600;
+  color:var(--text);
+  line-height:1.25;
+  word-break:break-word;
+}
+
+.congress-map-root .name-list-item {
+  display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:0.5px solid #f0ede8; cursor:pointer; transition:opacity 0.15s;
+}
+
+.congress-map-root .name-list-item:last-child {
+  border-bottom:none;
+}
+
+.congress-map-root .name-list-item:hover {
+  opacity:0.65;
+}
+
+.congress-map-root #map-layout.is-bills-partners .name-list-item {
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  padding:6px 10px 6px 8px;
+  border-radius:6px 0 0 6px;
+  border-bottom-color:transparent;
+  transition:background-color 0.12s ease, opacity 0.12s ease;
+}
+
+.congress-map-root #map-layout.is-bills-partners .name-list-person {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  flex:1 1 auto;
+}
+
+.congress-map-root #map-layout.is-bills-partners .name-list-person .name-dot {
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  flex-shrink:0;
+  display:inline-block;
+}
+
+.congress-map-root #map-layout.is-bills-partners .name-text {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.congress-map-root #map-layout.is-bills-partners .name-list-item:hover,
+.congress-map-root #map-layout.is-bills-partners .name-list-item.is-edge-hover,
+.congress-map-root #map-layout.is-bills-partners .name-list-item.is-shared-active {
+  opacity:1;
+  background:rgba(46, 46, 46, 0.08);
+}
+
+.congress-map-root #map-layout.is-bills-partners .name-list-item:hover .name-list-meta,
+.congress-map-root #map-layout.is-bills-partners .name-list-item:hover .name-text,
+.congress-map-root #map-layout.is-bills-partners .name-list-item.is-edge-hover .name-list-meta,
+.congress-map-root #map-layout.is-bills-partners .name-list-item.is-edge-hover .name-text {
+  color:var(--text);
+}
+
+.congress-map-root .graph-edge.is-dimmed {
+  opacity:0.18 !important;
+}
+
+.congress-map-root .graph-edge.is-highlighted {
+  opacity:1 !important;
+  stroke-width:2.75px !important;
+}
+
+.congress-map-root .graph-dot.is-partner-hover {
+  stroke:#e0742f !important;
+  stroke-width:2.5px !important;
+}
+
+.congress-map-root .name-dot {
+  width:8px; height:8px; border-radius:50%; flex-shrink:0;
+}
+
+.congress-map-root .name-text {
+  font-size: 13px; color:var(--text); min-width:0;
+}
+
+.congress-map-root .name-list-meta {
+  margin-left:auto;
+  flex-shrink:0;
+  font-size:12px;
+  font-weight:500;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+
+.congress-map-root #map-layout.is-bills-partners .name-list-meta {
+  margin-left:0;
+  min-width:2ch;
+  text-align:right;
+}
+
+.congress-map-root #rep-section {
+  display:none;
+  width:var(--congress-map-width);
+  max-width:var(--congress-map-width);
+  margin:28px auto 0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+.congress-map-root #rep-section.visible {
+  display:block;
+}
+
+.congress-map-root #rep-section.is-popup {
+  position:fixed;
+  inset:0;
+  z-index:1100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+  padding:24px;
+  width:auto;
+  max-width:none;
+  background:rgba(20, 20, 20, 0.45);
+  box-sizing:border-box;
+}
+
+.congress-map-root #rep-section.is-popup .rep-card {
+  position:relative;
+  width:min(1100px, calc(100vw - 48px));
+  max-height:calc(100vh - 48px);
+  overflow:auto;
+}
+
+.congress-map-root .rep-card-close {
+  display:none;
+  position:absolute;
+  top:12px;
+  right:12px;
+  z-index:3;
+  width:36px;
+  height:36px;
+  padding:0;
+  border:none;
+  border-radius:50%;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+  transition:background 0.15s ease, color 0.15s ease;
+}
+
+.congress-map-root .rep-card-close:hover {
+  background:#f0ede8;
+  color:var(--text);
+}
+
+.congress-map-root .rep-card-close:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+.congress-map-root .rep-card-close svg {
+  width:18px;
+  height:18px;
+  fill:currentColor;
+  display:block;
+}
+
+.congress-map-root #rep-section.is-popup .rep-card-close {
+  display:inline-flex;
+}
+
+.congress-map-root .rep-card {
+  background:var(--card);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    overflow:visible;
+}
+
+.congress-map-root .rep-table tbody tr[data-bioguide-id] {
+  cursor:pointer;
+}
+
+.congress-map-root .rep-left {
+  padding:28px 32px;
+    border-bottom:1px solid #f0ede8;
+    display:flex;
+    gap:28px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+}
+
+.congress-map-root .rep-photo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.congress-map-root .rep-bioguide-link {
+  font-size: 12px;
+  color: #1a5fa8;
+  text-decoration: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.congress-map-root .rep-bioguide-link:hover {
+  text-decoration: underline;
+}
+
+.congress-map-root #rep-section.is-popup .rep-bioguide-link {
+  display: none;
+}
+
+.congress-map-root .rep-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
+  object-fit: contain;
+  object-position: center top;
+  border: 2px solid #eee;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.congress-map-root .rep-header-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 140px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.congress-map-root .rep-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  min-width: 0;
+}
+
+.congress-map-root .rep-name {
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.congress-map-root #rep-section.is-popup .rep-name-row {
+  padding-right: 40px; /* room for the close X */
+}
+
+.congress-map-root .rep-badges {
+  display:flex; gap:6px; flex-wrap:wrap; margin-top:2px;
+}
+
+.congress-map-root .rep-badge {
+  font-size: 12px; font-weight:500; padding:3px 10px; border-radius:99px;
+}
+
+.congress-map-root .rb-D {
+  background:#ddeeff; color:#1a5fa8;
+}
+
+.congress-map-root .rb-R {
+  background:#ffdddd; color:#a81a1a;
+}
+
+.congress-map-root .rb-I {
+  background:#f0e6ff; color:#6a1aa8;
+}
+
+.congress-map-root .rb-n {
+  background:#f0ede8; color:var(--muted);
+}
+
+.congress-map-root .rep-details-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+}
+
+.congress-map-root .rep-detail-label {
+  font-size: 13px; font-weight:500; color:var(--text); line-height:1.25;
+}
+
+.congress-map-root .rep-detail-value {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.congress-map-root .rep-detail-term {
+  white-space: nowrap;
+}
+
+.congress-map-root .rep-detail-accent {
+  font-weight: 600;
+}
+
+.congress-map-root .rep-vote-actions {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
+  margin:0;
+}
+
+.congress-map-root .rep-vote-item {
+  display:inline-flex;
+  flex-direction:row;
+  align-items:center;
+  gap:5px;
+}
+
+.congress-map-root .rep-vote-btn {
+  width:32px;
+  height:32px;
+  border:1.5px solid #e0dbd4;
+  border-radius:8px;
+  background:#fff;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  transition:background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.congress-map-root .rep-vote-btn:hover:not(:disabled) {
+  border-color:var(--accent);
+    color:var(--accent);
+}
+
+.congress-map-root .rep-vote-btn.active.up {
+  background:#eaf7ee;
+    border-color:#6aab7a;
+    color:#3d7a4e;
+}
+
+.congress-map-root .rep-vote-btn.active.down {
+  background:#fdeaea;
+    border-color:#c97878;
+    color:#a94444;
+}
+
+.congress-map-root .rep-vote-btn:disabled {
+  opacity:0.55; cursor:not-allowed;
+}
+
+.congress-map-root .rep-vote-btn svg {
+  width:15px;
+  height:15px;
+  fill:currentColor;
+}
+
+.congress-map-root .rep-vote-count {
+  font-size: 12px;
+  font-weight:500;
+  color:var(--muted);
+  line-height:1;
+  min-width:1em;
+  text-align:left;
+  font-variant-numeric:tabular-nums;
+}
+
+.congress-map-root .rep-right {
+  padding:28px 32px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    background:#faf9f7;
+    overflow:visible;
+    position:relative;
+}
+
+.congress-map-root .ai-chips {
+  display:flex; gap:6px; flex-wrap:wrap; padding:4px 0 8px 0; position:relative; z-index:20;
+}
+
+.congress-map-root .ai-chip {
+  background:#fff; color:var(--text); border:1px solid #e8e4de; border-radius:99px; padding:5px 10px; font-size:13px; cursor:pointer; transition:background 0.15s; white-space:nowrap; position:relative; z-index:10; user-select:none; -webkit-user-select:none;
+}
+
+.congress-map-root .ai-chip:hover {
+  background:#f0ede8;
+}
+
+.congress-map-root .ai-msgs {
+  display:flex;
+    flex-direction:column;
+    gap:10px;
+    overflow-y:auto;
+    min-height:180px;
+    max-height:320px;
+    padding-right:4px;
+}
+
+.congress-map-root .ai-msgs::-webkit-scrollbar {
+  width:4px;
+}
+
+.congress-map-root .ai-msgs::-webkit-scrollbar-thumb {
+  background:#ddd; border-radius:4px;
+}
+
+.congress-map-root .ai-msg {
+  padding:10px 14px; border-radius:12px; font-size:14px; line-height:1.6; max-width:60%;
+}
+
+.congress-map-root .ai-msg.user {
+  background:#eaf0f7; color:var(--text); align-self:flex-end; border-bottom-right-radius:4px;
+}
+
+.congress-map-root .ai-msg.bot {
+  background:#fff; color:var(--text); align-self:flex-start; border-bottom-left-radius:4px; box-shadow:0 1px 4px rgba(0,0,0,0.06); max-width:90%; width:90%; box-sizing:border-box;
+}
+
+.congress-map-root .ai-msg.loading {
+  color:var(--muted); font-style:italic;
+}
+
+.congress-map-root .ai-row {
+  display:flex; gap:8px;
+}
+
+.congress-map-root .ai-input {
+  flex:1; border:1.5px solid #e0dbd4; border-radius:10px; padding:10px 14px; font-size:14px; color:var(--text); outline:none; background:#fff;
+}
+
+.congress-map-root .ai-input:focus {
+  border-color:var(--accent);
+}
+
+.congress-map-root .ai-btn {
+  background:var(--accent); color:#fff; border:none; border-radius:10px; padding:10px 16px; font-size:14px; cursor:pointer; white-space:nowrap;
+}
+
+.congress-map-root .ai-btn:hover {
+  background:#4a6f98;
+}
+
+.congress-map-root .rep-comments {
+  margin-top:0;
+    background:var(--card);
+    border-radius:0 0 20px 20px;
+    box-shadow:none;
+    border-top:1px solid #f0ede8;
+    padding:24px 28px 28px;
+    scroll-margin-top:24px;
+}
+
+.congress-map-root .rep-comments-header {
+  display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:16px;
+}
+
+.congress-map-root .rep-comments-header h3 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.congress-map-root .rep-comments-count {
+  font-size: 12px;
+    color:var(--muted);
+}
+
+.congress-map-root .rep-comments-compose {
+  display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.congress-map-root .rep-comments-compose-row {
+  display:flex;
+    align-items:flex-start;
+    gap:12px;
+}
+
+.congress-map-root .rep-comments-compose-row textarea {
+  flex:1;
+    min-width:0;
+}
+
+.congress-map-root .rep-comment-avatar {
+  width:36px;
+    height:36px;
+    border-radius:50%;
+    object-fit:cover;
+    flex-shrink:0;
+    background:#f0ede8;
+}
+
+.congress-map-root .rep-comment-content {
+  flex:1;
+    min-width:0;
+}
+
+.congress-map-root .rep-comments-compose textarea {
+  width:100%;
+    box-sizing:border-box;
+    border:1.5px solid #e0dbd4;
+    border-radius:12px;
+    padding:12px 14px;
+    font-size: 14px;
+    color:var(--text);
+    resize:vertical;
+    min-height:72px;
+    outline:none;
+    background:#fff;
+}
+
+.congress-map-root .rep-comments-compose textarea:focus {
+  border-color:var(--accent);
+}
+
+.congress-map-root .rep-comments-compose textarea[readonly] {
+  cursor:pointer;
+    background:#faf9f7;
+}
+
+.congress-map-root .rep-comments-submit {
+  align-self:flex-end;
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:9px 16px;
+    font-size: 14px;
+    cursor:pointer;
+}
+
+.congress-map-root .rep-comments-submit:disabled {
+  opacity:0.55; cursor:not-allowed;
+}
+
+.congress-map-root .rep-comments-empty {
+  font-size: 14px;
+    color:var(--muted);
+    padding:8px 0 4px;
+}
+
+.congress-map-root .rep-comment-item {
+  display:flex;
+    align-items:flex-start;
+    gap:12px;
+    border-top:1px solid #f0ede8;
+    padding:14px 0;
+}
+
+.congress-map-root .rep-comment-item:first-child {
+  border-top:none; padding-top:0;
+}
+
+.congress-map-root .rep-comment-meta {
+  display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:6px;
+}
+
+.congress-map-root .rep-comment-author {
+  font-size: 13px;
+    font-weight:600;
+    color:var(--text);
+}
+
+.congress-map-root .rep-comment-date {
+  font-size: 12px;
+    color:var(--muted);
+}
+
+.congress-map-root .rep-comment-text {
+  font-size: 14px;
+    line-height:1.55;
+    color:var(--text);
+    white-space:pre-wrap;
+    margin-bottom:8px;
+}
+
+.congress-map-root .rep-comment-actions {
+  display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.congress-map-root .rep-comment-action {
+  border:1px solid #e0dbd4;
+    background:#fff;
+    color:var(--muted);
+    border-radius:8px;
+    padding:4px 10px;
+    font-size: 12px;
+    cursor:pointer;
+}
+
+.congress-map-root .rep-comment-action.active.up {
+  background:#eaf7ee;
+    border-color:#6aab7a;
+    color:#3d7a4e;
+}
+
+.congress-map-root .rep-comment-action.active.down {
+  background:#fdeaea;
+    border-color:#c97878;
+    color:#a94444;
+}
+
+.congress-map-root .rep-comment-action.link {
+  border:none;
+    background:transparent;
+    padding:4px 0;
+}
+
+.congress-map-root .rep-comment-action.link.toxicity-check {
+  color:#5a7fa8;
+}
+
+.congress-map-root .rep-comment-action.link.toxicity-check:disabled {
+  opacity:0.6;
+}
+
+.congress-map-root .rep-comment-replies {
+  margin:10px 0 0 18px;
+    padding-left:14px;
+    border-left:2px solid #f0ede8;
+}
+
+.congress-map-root .rep-comment-reply-compose {
+  display:none;
+    flex-direction:column;
+    gap:8px;
+    margin-top:10px;
+}
+
+.congress-map-root .rep-comment-reply-compose.open {
+  display:flex;
+}
+
+.congress-map-root .rep-comment-reply-compose textarea {
+  width:100%;
+    box-sizing:border-box;
+    border:1.5px solid #e0dbd4;
+    border-radius:10px;
+    padding:10px 12px;
+    font-size: 13px;
+    resize:vertical;
+    min-height:56px;
+    outline:none;
+}
+
+@media (max-width: 767px) {
+.congress-map-root #map-layout.is-zoomed {
+  grid-template-columns:1fr;
+}
+
+.congress-map-root #map-layout.is-zoomed #name-list.visible {
+  max-height:240px;
+}
+
+.congress-map-root .map-bottom-bar {
+  flex-direction:column;
+      align-items:stretch;
+}
+
+.congress-map-root .rep-search {
+  width:100%;
+      margin-left:0;
+}
+}

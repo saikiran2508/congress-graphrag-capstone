@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Home</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Home</h1>
+
+    
+
+
+
+    
+
+
+    <h3> </h3>
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<section>
+
+<header>
+    
+        <h2>CongressMap.js</h2>
+        
+    
+</header>
+
+<article>
+    <div class="container-overview">
+    
+        
+            <div class="description">React page for the iCitizen Congress map (route /congress).
+Renders the map markup, starts <a href="global.html#initCongressMap">initCongressMap</a> on mount, and wires the
+login pop-up, comment toxicity warnings and rep-death notices to the map.
+Part of the RIT DSCI 601/602 capstone frontend (Aditi Reddy Doma).</div>
+        
+
+        
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="CongressMap.js.html">CongressMap.js</a>, <a href="CongressMap.js.html#line1">line 1</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+        
+    
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</article>
+
+</section>
+
+
+
+
+
+
+
+<section>
+
+<header>
+    
+        <h2>congressMap/congressMapMarkup.js</h2>
+        
+    
+</header>
+
+<article>
+    <div class="container-overview">
+    
+        
+            <div class="description">Static HTML markup for the Congress map page: top bar filters, map area,
+rep card, AI chat panel, shared-bills card and demographic chart blocks.
+initCongressMap.js attaches behaviour to the element ids defined here.</div>
+        
+
+        
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="congressMap_congressMapMarkup.js.html">congressMap/congressMapMarkup.js</a>, <a href="congressMap_congressMapMarkup.js.html#line1">line 1</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+        
+    
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</article>
+
+</section>
+
+
+
+
+
+
+
+<section>
+
+<header>
+    
+        <h2>congressMap/constants.js</h2>
+        
+    
+</header>
+
+<article>
+    <div class="container-overview">
+    
+        
+            <div class="description">Constants for the Congress map: the reps API base URL, state capitals,
+district counts, state name/abbreviation maps and party and state colours.</div>
+        
+
+        
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="congressMap_constants.js.html">congressMap/constants.js</a>, <a href="congressMap_constants.js.html#line1">line 1</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+        
+    
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</article>
+
+</section>
+
+
+
+
+
+
+
+<section>
+
+<header>
+    
+        <h2>congressMap/initCongressMap.js</h2>
+        
+    
+</header>
+
+<article>
+    <div class="container-overview">
+    
+        
+            <div class="description">All behaviour of the Congress map, written with d3 and topojson.
+- State and district map with each member of Congress as a dot (filters: Congress, chamber, party).
+- Graph view, 119th Congress Senate only: draws the co-sponsorship network from
+  senateGraph119.json (exported from the Neptune graph: Senator nodes and CO_SPONSORS_WITH
+  edges). It has a minimum-shared-bills slider, a partner list and a shared-bills card that
+  loads from /reps/bills/shared.
+- Rep card with the AI chat panel (POST /reps/ai/chat), likes/dislikes votes, comments,
+  and age, gender and party charts.
+All data calls go to the reps API at REPS_API (see constants.js).</div>
+        
+
+        
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="congressMap_initCongressMap.js.html">congressMap/initCongressMap.js</a>, <a href="congressMap_initCongressMap.js.html#line1">line 1</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+        
+    
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</article>
+
+</section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Global</h3><ul><li><a href="global.html#OTHER_PARTY_NAMES">OTHER_PARTY_NAMES</a></li><li><a href="global.html#OTHER_PARTY_PALETTE">OTHER_PARTY_PALETTE</a></li><li><a href="global.html#PARTY_COLOR_REPUBLICAN">PARTY_COLOR_REPUBLICAN</a></li><li><a href="global.html#initCongressMap">initCongressMap</a></li><li><a href="global.html#renderCongressMapMarkup">renderCongressMapMarkup</a></li><li><a href="global.html#seededOrder">seededOrder</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sat Dec 12 2026 17:01:19 GMT-0500 (Eastern Standard Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

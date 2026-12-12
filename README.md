@@ -63,7 +63,7 @@ GraphRAG's entity linker misses rephrased questions, for example "Minnesota's se
 │   ├── score.py                labels answers, writes summary tables and charts
 │   └── compare.py              compares two evaluation runs (Demo 2 vs Stand-up 3)
 ├── backend/sponsor_bills/  sponsor-bills API, Flask + Serverless Framework   (Aditi)
-├── frontend/               co-sponsorship map overlay for the iCitizen site    (Aditi)
+├── frontend/               Congress map: co-sponsorship graph view and AI chat (Aditi)
 ├── data/                   benchmark, answer key, graph export and every model answer
 ├── results/
 │   ├── demo2/              scored answers, summary tables and charts (Demo 2)
@@ -194,7 +194,7 @@ python score.py --final scores_reviewed.csv                       # step 2: tabl
 ## Aditi's components
 
 - **`backend/sponsor_bills/`**: Flask API, `GET /bills/sponsor/<name>`, which returns a member's sponsored bills grouped by policy area from DynamoDB. Run it locally with `pip install flask flask-cors boto3 && python sponsor_bills.py` (port 5002); it needs AWS credentials with read access to the `Bills` table. Deploy it with the Serverless Framework: `npm install && npx serverless deploy --stage dev`.
-- **`frontend/`**: the co-sponsorship map overlay on the iCitizen Congress page (staging: <https://staging.icitizen.com/congress>). See `frontend/README.md`.
+- **`frontend/`**: the map and chatbot files from the iCitizen React app (staging branch). They include the co-sponsorship graph view of the 119th Senate (`senateGraph119.json`, exported from Neptune) and the AI chat panel on each member's card. Live on staging: <https://staging.icitizen.com/congress>. See `frontend/README.md` for how to run them inside the app.
 - **`src/neptune_client.py`, `src/load_senate_graph.py`**: the Neptune connection and the first senator graph load.
 
 ## Contributions
@@ -207,12 +207,13 @@ python score.py --final scores_reviewed.csv                       # step 2: tabl
 
 ## Code documentation
 
-The code is documented with Python docstrings (Google style). Every module, class and function has one. The generated HTML is in **`doc/`**; open `doc/index.html` in a browser.
+The Python code is documented with docstrings (Google style); every module, class and function has one. The frontend files have JSDoc comments. The generated HTML is in **`doc/`**: open `doc/index.html` for the Python code (pdoc) and `doc/frontend/index.html` for the frontend (JSDoc).
 
 To regenerate it, run this from the repository root:
 ```bash
 pip install pdoc
 pdoc --docformat google -o "$PWD/doc" src/*.py backend/sponsor_bills/sponsor_bills.py   # absolute path: mcp_server.py changes directory on import
+npx jsdoc frontend/src/containers/CongressMap.js frontend/src/containers/congressMap/*.js -d doc/frontend
 ```
 
 ## Notes
