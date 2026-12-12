@@ -3,6 +3,8 @@
 DSCI 601/602 Capstone (Applied Data Science), Rochester Institute of Technology, Fall 2026
 **Authors:** Sai Kiran Gopu, Aditi Reddy Doma | **Advisor:** Prof. Tony Harkin | **Sponsor:** iCitizen
 
+> **About this repository:** the project was built for our sponsor, iCitizen, and the original code lives in iCitizen's private repositories (backend, frontend and data ingestion) and in a private AWS SageMaker / Neptune environment. Because we can't share those repositories, we created this separate public repository and added only the code we wrote for the capstone: graph building, GraphRAG, the MCP server and agent, the hybrid router and `/ask` API, the evaluation, the data ingestion, the sponsor-bills API and the Congress map frontend. We removed iCitizen's unrelated code, API keys and private infrastructure details (for example the Neptune endpoint and AWS account ID). The AWS resources themselves (DynamoDB tables, Neptune cluster) are private, so `data/` includes everything needed to reproduce our results without them (see Part A).
+
 This project builds a knowledge graph of who co-sponsors legislation with whom in the 119th U.S. Senate. It then tests whether grounding an LLM in that graph stops it from making up answers.
 
 - **Graph:** 104 senators, 6,791 Senate measures (S., S.Res., S.J.Res., S.Con.Res.), 31 policy areas, 3 co-sponsorship blocs, 114 issue coalitions and 5 legislative focus groups. It is stored in Amazon Neptune.
