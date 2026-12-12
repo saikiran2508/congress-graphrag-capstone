@@ -212,11 +212,6 @@ python score.py --final scores_reviewed.csv                       # step 2: tabl
 - **`backend/sponsor_bills/`**: Flask API, `GET /bills/sponsor/<name>`, which returns a member's sponsored bills grouped by policy area from DynamoDB. Run it locally with `pip install flask flask-cors boto3 && python sponsor_bills.py` (port 5002); it needs AWS credentials with read access to the `Bills` table. Deploy it with the Serverless Framework: `npm install && npx serverless deploy --stage dev`.
 - **`frontend/`**: the map and chatbot files from the iCitizen React app (staging branch). They include the co-sponsorship graph view of the 119th Senate (`senateGraph119.json`, exported from Neptune) and the AI chat panel on each member's card. Live on staging: <https://staging.icitizen.com/congress>. See `frontend/README.md` for how to run them inside the app.
 
-## Contributions
-Sai Kiran Gopu and Aditi Reddy Doma contributed equally to this project, from the initial ideas and research questions through design, coding, evaluation and the website integration. Both authors worked on every part of the system: data ingestion, graph building and analysis, GraphRAG, the MCP server and agent, the hybrid router and `/ask` API, the evaluation, and the Congress map and chatbot frontend.
-
----
-
 ## Code documentation
 
 The Python code is documented with docstrings (Google style); every module, class and function has one. The frontend files have JSDoc comments. The generated HTML is in **`doc/`**: open `doc/index.html` for the Python code (pdoc; the Lambda version of the members ingestion is in `doc/lambda/`) and `doc/frontend/index.html` for the frontend (JSDoc).
