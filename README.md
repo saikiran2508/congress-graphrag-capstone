@@ -62,6 +62,10 @@ GraphRAG's entity linker misses rephrased questions, for example "Minnesota's se
 │   ├── run_experiment.py       runs every system on the benchmark
 │   ├── score.py                labels answers, writes summary tables and charts
 │   └── compare.py              compares two evaluation runs (Demo 2 vs Stand-up 3)
+├── ingestion/              Congress.gov -> DynamoDB ingestion: Senate bills and current members
+│   ├── bills_senate.py             Senate bills, resolutions -> Bills table (feeds the graph)
+│   ├── current_reps_ingestion.py   current members -> members table (CLI)
+│   └── current_reps_lambda/        the same members ingestion as an AWS Lambda handler
 ├── backend/sponsor_bills/  sponsor-bills API, Flask + Serverless Framework   (Aditi)
 ├── frontend/               Congress map: co-sponsorship graph view and AI chat (Aditi)
 ├── data/                   benchmark, answer key, graph export and every model answer
@@ -90,7 +94,7 @@ All legislative data comes from the official [Congress.gov API](https://api.cong
    https://api.congress.gov/v3/bill/119/s/{number}/cosponsors?api_key=YOUR_KEY&format=json
    ```
 
-In this project, iCitizen's ingestion pipeline had already loaded these records into a private DynamoDB table (`Bills`). The loaders in `src/` read that table with `load_senate_graph.scan_bills()`. The underlying data is public, but the DynamoDB copy and the Neptune cluster are not, so the `data/` folder provides everything needed to reproduce the results without them.
+In this project, `ingestion/bills_senate.py` loads these records into a private DynamoDB table (`Bills`), and `ingestion/current_reps_ingestion.py` loads the current members of Congress (names, photos, terms, biographies from Congress.gov and Bioguide). The loaders in `src/` read that table with `load_senate_graph.scan_bills()`. The underlying data is public, but the DynamoDB copy and the Neptune cluster are not, so the `data/` folder provides everything needed to reproduce the results without them.
 
 ### Files in `data/`
 | File | What it is |
@@ -161,6 +165,16 @@ export NEPTUNE_HOST=<your-cluster-endpoint>   # and AWS_REGION if not us-east-2
 ```
 The notebook's IAM role provides the AWS credentials. Every Neptune request is signed with SigV4.
 
+**Ingest the data from Congress.gov** (needs `CONGRESS_API_KEY` and AWS credentials with DynamoDB write access):
+```bash
+export CONGRESS_API_KEY=<your-key>
+for t in s sres sjres sconres; do
+  python ingestion/bills_senate.py --congress 119 --table Bills --bill-type $t --total 0 --full
+done
+python ingestion/bills_senate.py --congress 119 --table Bills --bill-type s   # later runs: incremental
+python ingestion/current_reps_ingestion.py --congress 119 --table <members-table> --total 0   # --dry-run to preview
+```
+
 **Build the graph.** Run these from `src/`. `load_bills.py` and `load_analysis.py` do a dry run unless you pass `--write`. `load_senate_graph.py` writes straight away and wipes the graph first unless you pass `--keep`.
 ```bash
 cd src
@@ -200,20 +214,21 @@ python score.py --final scores_reviewed.csv                       # step 2: tabl
 ## Contributions
 | Member | Work |
 |---|---|
-| Sai Kiran Gopu | Backend analysis; graph building (Demo 1 analysis, bill and analysis loaders); GraphRAG; MCP server and agent; hybrid router and `/ask` API; benchmark, experiment and scoring; testing the map features |
+| Sai Kiran Gopu | Data ingestion (Senate bills and current members from Congress.gov into DynamoDB); backend analysis; graph building (Demo 1 analysis, bill and analysis loaders); GraphRAG; MCP server and agent; hybrid router and `/ask` API; benchmark, experiment and scoring; testing the map features |
 | Aditi Reddy Doma | Neptune client and senator graph loader; sponsor-bills API; co-sponsorship map overlay and the website's chatbot frontend |
 
 ---
 
 ## Code documentation
 
-The Python code is documented with docstrings (Google style); every module, class and function has one. The frontend files have JSDoc comments. The generated HTML is in **`doc/`**: open `doc/index.html` for the Python code (pdoc) and `doc/frontend/index.html` for the frontend (JSDoc).
+The Python code is documented with docstrings (Google style); every module, class and function has one. The frontend files have JSDoc comments. The generated HTML is in **`doc/`**: open `doc/index.html` for the Python code (pdoc; the Lambda version of the members ingestion is in `doc/lambda/`) and `doc/frontend/index.html` for the frontend (JSDoc).
 
 To regenerate it, run this from the repository root:
 ```bash
 pip install pdoc
-pdoc --docformat google -o "$PWD/doc" src/*.py backend/sponsor_bills/sponsor_bills.py   # absolute path: mcp_server.py changes directory on import
+pdoc --docformat google -o "$PWD/doc" src/*.py ingestion/*.py backend/sponsor_bills/sponsor_bills.py   # absolute path: mcp_server.py changes directory on import
 npx jsdoc frontend/src/containers/CongressMap.js frontend/src/containers/congressMap/*.js -d doc/frontend
+pdoc --docformat google -o "$PWD/doc/lambda" ingestion/current_reps_lambda/current_reps_ingestion.py
 ```
 
 ## Notes
