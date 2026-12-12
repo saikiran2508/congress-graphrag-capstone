@@ -1,0 +1,45 @@
+[project]
+name = "congress-graphrag-capstone"
+version = "1.0.0"
+description = "GraphRAG, MCP and a hybrid router over a U.S. Senate co-sponsorship graph (RIT DSCI 601/602 capstone with iCitizen)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Sai Kiran Gopu" },
+    { name = "Aditi Reddy Doma" },
+]
+keywords = ["congress", "senate", "graphrag", "mcp", "neptune", "llm", "knowledge-graph"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "matplotlib>=3.7",
+    "numpy>=1.24",
+    "networkx>=3.1",
+    "scikit-learn>=1.3",
+    "boto3>=1.28",
+    "requests>=2.31",
+    "google-genai>=1.0",
+    "mcp>=1.0",
+    "flask>=3.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "flake8>=7.0",
+    "flask-cors>=4.0",   # backend/sponsor_bills
+    "pdoc>=14",          # regenerates doc/
+]
+
+# The scripts are standalone modules run from their folders, not an installable package.
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "ingestion", "backend/sponsor_bills"]
+addopts = "-ra"
