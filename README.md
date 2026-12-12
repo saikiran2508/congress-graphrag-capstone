@@ -9,7 +9,7 @@ This project builds a knowledge graph of who co-sponsors legislation with whom i
 - **Question answering:** three systems answer questions from the graph:
   1. **GraphRAG:** links the entities in the question, runs fixed openCypher queries, and lets the LLM answer only from numbered facts that it must cite.
   2. **MCP agent:** the graph is exposed as 9 read-only Model Context Protocol tools, and Gemini chooses which tools to call.
-  3. **Hybrid:** uses GraphRAG when the question links to the graph and the MCP agent when it doesn't. This is what serves the `/ask` chatbot API on the iCitizen website.
+  3. **Hybrid:** uses GraphRAG when the question links to the graph and the MCP agent when it doesn't. It is served through the `/ask` API (`src/api.py`), which was built for the iCitizen website's chatbot.
 - **Evaluation (RQ2):** a 33-question benchmark (single-hop, multi-hop, community and 3 control questions the graph can't answer) with an answer key computed independently from the graph. Answers are labeled automatically (correct / partial / hallucinated / abstained / vague) and then reviewed by hand.
 
 ---
