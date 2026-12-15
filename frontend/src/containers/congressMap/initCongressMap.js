@@ -8,6 +8,8 @@
  * - Rep card with the AI chat panel (POST /reps/ai/chat), likes/dislikes votes, comments,
  *   and age, gender and party charts.
  * All data calls go to the reps API at REPS_API (see constants.js).
+ *
+ * Graph/Bills view (co-sponsor lines, partner list, slider) and Neptune export: Aditi Reddy Doma
  */
 import * as d3 from 'd3';
 import { feature as topojsonFeature } from 'topojson-client';

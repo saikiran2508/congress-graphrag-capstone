@@ -1,5 +1,7 @@
 """Signed openCypher client for the congress-graph Amazon Neptune cluster.
 
+Author: Aditi Reddy Doma
+
 The cluster has IAM authentication enabled, so every request is signed with
 SigV4 using the caller's AWS credentials (the notebook's IAM role, or a Lambda
 execution role). Run from inside the cluster's VPC: Neptune is

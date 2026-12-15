@@ -1,5 +1,7 @@
 """Build the 119th Senate co-sponsorship graph from DynamoDB and load it into Neptune.
 
+Author: Aditi Reddy Doma
+
 Graph model
   (:Senator {bioguideId, name, party, state, bills})
   (:Senator)-[:CO_SPONSORS_WITH {shared, weight}]->(:Senator)
