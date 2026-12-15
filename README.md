@@ -117,8 +117,8 @@ In this project, `ingestion/bills_senate.py` loads these records into a private 
 Requires **Python 3.10+** and git.
 
 ```bash
-git clone https://github.com/<your-username>/<this-repo>.git
-cd <this-repo>
+git clone https://github.com/saikiran2508/congress-graphrag-capstone.git
+cd congress-graphrag-capstone
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -152,6 +152,14 @@ python ../src/compare.py --before ../results/demo2/scores_reviewed.csv \
 **Expected output:** each `score.py` run prints the per-system table and writes `summary_by_system.csv`, `summary_by_tier.csv`, `claims_by_system.csv`, `chart_labels.png` and `chart_tiers.png`. The numbers match the tables above and the files saved in `results/demo2/` and `results/standup3/`.
 
 To re-run **step 1 of scoring**, where labels are suggested automatically before the hand review, run `python ../src/score.py --outdir ../results/demo2_rerun`. It uses the cached `senators.json`, so it also works offline.
+
+### Run the tests
+The 50 unit tests run offline (no AWS, Neptune or API key needed):
+```bash
+pip install pytest flask-cors
+python -m pytest -q          # expected: 50 passed
+```
+GitHub Actions runs the same tests and a flake8 style check on every push (`.github/workflows/`).
 
 ---
 
