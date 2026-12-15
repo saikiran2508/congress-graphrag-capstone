@@ -50,6 +50,8 @@ GraphRAG's entity linker misses rephrased questions, for example "Minnesota's se
 ├── src/                    all Python code (see src/README.md for a per-file guide)
 │   ├── neptune_client.py       signed openCypher client for Neptune
 │   ├── load_senate_graph.py    Senator nodes and CO_SPONSORS_WITH links from DynamoDB
+│   ├── export_senate_graph.py  Neptune graph -> senateGraph119.json for the Congress map
+│   ├── verify_map_vs_graph.py  checks that the map data matches the graph (RQ3)
 │   ├── build_graph_v2.py       graph, centrality, backbone, Louvain blocs (Demo 1 analysis)
 │   ├── topic_communities.py    issue coalitions and legislative focus groups
 │   ├── load_bills.py           Bill and PolicyArea nodes and links into Neptune
@@ -149,15 +151,21 @@ python ../src/compare.py --before ../results/demo2/scores_reviewed.csv \
                          --after  ../results/standup3/scores_reviewed.csv
 ```
 
-**Expected output:** each `score.py` run prints the per-system table and writes `summary_by_system.csv`, `summary_by_tier.csv`, `claims_by_system.csv`, `chart_labels.png` and `chart_tiers.png`. The numbers match the tables above and the files saved in `results/demo2/` and `results/standup3/`.
+```bash
+# 4. Check that the website's map data matches the graph (RQ3), from the repository root
+cd ..
+python src/verify_map_vs_graph.py
+```
+
+**Expected output:** each `score.py` run prints the per-system table and writes `summary_by_system.csv`, `summary_by_tier.csv`, `claims_by_system.csv`, `chart_labels.png` and `chart_tiers.png`. The numbers match the tables above and the files saved in `results/demo2/` and `results/standup3/`. Step 4 prints a PASS line for each check (senator and link counts, every link's shared-bill count and weight, the party split 57 R / 45 D / 2 I, Klobuchar's top partners, and the Cramer-Hoeven pair in both directions) and ends with "All checks passed".
 
 To re-run **step 1 of scoring**, where labels are suggested automatically before the hand review, run `python ../src/score.py --outdir ../results/demo2_rerun`. It uses the cached `senators.json`, so it also works offline.
 
 ### Run the tests
-The 50 unit tests run offline (no AWS, Neptune or API key needed):
+The 55 unit tests run offline (no AWS, Neptune or API key needed):
 ```bash
 pip install pytest flask-cors
-python -m pytest -q          # expected: 50 passed
+python -m pytest -q          # expected: 55 passed
 ```
 GitHub Actions runs the same tests and a flake8 style check on every push (`.github/workflows/`).
 
@@ -191,6 +199,7 @@ cd src
 python load_senate_graph.py          # senators and co-sponsorship links (wipes the graph unless --keep)
 python load_bills.py --write         # 6,791 bills, 31 policy areas, SPONSORED/COSPONSORED/IN_POLICY_AREA
 python load_analysis.py --write      # blocs, centrality, backbone, issue coalitions, focus groups
+python export_senate_graph.py ../frontend/src/containers/congressMap/senateGraph119.json   # map data
 ```
 
 **Ask questions**
